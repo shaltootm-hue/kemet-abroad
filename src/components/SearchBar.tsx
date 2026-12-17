@@ -25,14 +25,14 @@ export function SearchBar({ artifacts, onSelect }: SearchBarProps) {
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && query.length > 0) {
       event.preventDefault()
       setQuery('')
     }
   }
 
   return (
-    <div className="fixed top-6 right-6 z-20 w-72 max-w-[calc(100vw-3rem)] sm:top-8 sm:right-8 sm:w-80">
+    <div className="fixed inset-x-4 top-28 z-20 sm:inset-x-6 sm:top-32 md:inset-x-auto md:top-8 md:right-8 md:w-72 lg:w-80">
       <div className="relative flex items-center rounded-full border border-hairline bg-alabaster/95 px-3.5 py-2 shadow-[0_8px_24px_-12px_rgba(28,25,23,0.16)] backdrop-blur-sm transition-colors focus-within:border-terracotta/70 focus-within:bg-white/95">
         <svg
           aria-hidden="true"

@@ -39,7 +39,7 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
   return (
     <aside
       aria-label={`${artifact.name} details`}
-      className="fixed inset-x-3 bottom-20 z-10 flex max-h-[62vh] flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] backdrop-blur-sm sm:inset-x-auto sm:top-22 sm:right-8 sm:bottom-auto sm:w-[24rem] sm:max-h-[calc(100vh-11rem)]"
+      className="fixed inset-x-3 bottom-20 z-10 flex max-h-[52vh] flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] backdrop-blur-sm md:inset-x-auto md:top-22 md:right-8 md:bottom-auto md:w-[22rem] md:max-h-[calc(100vh-12rem)] lg:w-[24rem]"
     >
       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-hairline bg-stone/70">
         {hasImageError ? (

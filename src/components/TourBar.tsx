@@ -18,7 +18,7 @@ export function TourBar({
   return (
     <nav
       aria-label="Guided artifact tour"
-      className="pointer-events-none fixed bottom-6 left-1/2 z-10 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:bottom-8"
+      className="pointer-events-none fixed bottom-4 left-1/2 z-10 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 md:bottom-6"
     >
       <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-hairline bg-alabaster/95 px-1.5 py-1.5 shadow-[0_8px_24px_-12px_rgba(28,25,23,0.18)] backdrop-blur-sm">
         <button
@@ -81,6 +81,10 @@ export function TourBar({
           </svg>
         </button>
       </div>
+
+      <p className="mt-1.5 hidden text-center font-sans text-[0.6875rem] tracking-[0.04em] text-ink-muted/85 md:block">
+        Use ← / → to tour · Esc to close
+      </p>
     </nav>
   )
 }
