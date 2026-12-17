@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { forwardRef, useImperativeHandle } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import rawArtifacts from '../data/artifacts.json'
-import type { Artifact } from '../types/artifact'
+import type { Artifact, JourneyArc } from '../types/artifact'
+import { buildJourneyArc, calculateMidpoint } from '../utils/geo'
 import { GlobeCanvas } from './GlobeCanvas'
 
 interface MockGlobePoint {
@@ -14,6 +15,12 @@ interface MockGlobePoint {
   artifact: Artifact
 }
 
+interface MockOriginRing {
+  lat: number
+  lng: number
+  site?: string
+}
+
 interface MockGlobeProps {
   backgroundColor?: string
   pointsData?: MockGlobePoint[]
@@ -22,6 +29,8 @@ interface MockGlobeProps {
   pointAltitude?: (point: object) => number
   onPointClick?: (point: object) => void
   polygonsData?: unknown[]
+  arcsData?: JourneyArc[]
+  ringsData?: MockOriginRing[]
 }
 
 const { pointOfViewMock, capturedProps } = vi.hoisted(() => ({
@@ -45,6 +54,8 @@ vi.mock('react-globe.gl', () => {
         data-testid="mock-globe"
         data-background={props.backgroundColor}
         data-polygons-count={props.polygonsData?.length ?? 0}
+        data-arcs-count={props.arcsData?.length ?? 0}
+        data-rings-count={props.ringsData?.length ?? 0}
       >
         {(props.pointsData ?? []).map((point) => (
           <button
@@ -94,6 +105,19 @@ describe('GlobeCanvas', () => {
     expect(rosettaPoint?.lng).toBe(artifacts[0].currentLocation.lng)
   })
 
+  it('passes empty arcsData and ringsData when no artifact is selected', () => {
+    render(
+      <GlobeCanvas
+        artifacts={artifacts}
+        selectedArtifact={null}
+        onSelectArtifact={vi.fn()}
+      />,
+    )
+
+    expect(capturedProps.current.arcsData).toEqual([])
+    expect(capturedProps.current.ringsData).toEqual([])
+  })
+
   it('invokes onSelectArtifact with the artifact id when clicking a globe pin', async () => {
     const user = userEvent.setup()
     const onSelectArtifact = vi.fn()
@@ -132,7 +156,25 @@ describe('GlobeCanvas', () => {
     )
   })
 
-  it('animates the camera pointOfView toward the selected artifact when selectedArtifact changes', () => {
+  it('passes the journey arc and pulsing origin ring when an artifact is selected', () => {
+    const rosetta = artifacts[0]
+    render(
+      <GlobeCanvas
+        artifacts={artifacts}
+        selectedArtifact={rosetta}
+        onSelectArtifact={vi.fn()}
+      />,
+    )
+
+    expect(capturedProps.current.arcsData).toEqual([buildJourneyArc(rosetta)])
+    expect(capturedProps.current.ringsData).toHaveLength(1)
+    expect(capturedProps.current.ringsData?.[0]).toMatchObject({
+      lat: rosetta.origin.lat,
+      lng: rosetta.origin.lng,
+    })
+  })
+
+  it('animates the camera pointOfView to the midpoint between museum and origin when selectedArtifact changes', () => {
     const { rerender } = render(
       <GlobeCanvas
         artifacts={artifacts}
@@ -144,6 +186,13 @@ describe('GlobeCanvas', () => {
     pointOfViewMock.mockClear()
 
     const nefertiti = artifacts[1]
+    const expectedMidpoint = calculateMidpoint(
+      nefertiti.currentLocation.lat,
+      nefertiti.currentLocation.lng,
+      nefertiti.origin.lat,
+      nefertiti.origin.lng,
+    )
+
     rerender(
       <GlobeCanvas
         artifacts={artifacts}
@@ -152,12 +201,6 @@ describe('GlobeCanvas', () => {
       />,
     )
 
-    expect(pointOfViewMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        lat: nefertiti.currentLocation.lat,
-        lng: nefertiti.currentLocation.lng,
-      }),
-      1000,
-    )
+    expect(pointOfViewMock).toHaveBeenCalledWith(expectedMidpoint, 1000)
   })
 })

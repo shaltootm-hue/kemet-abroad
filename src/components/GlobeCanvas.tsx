@@ -3,7 +3,8 @@ import Globe, { type GlobeMethods } from 'react-globe.gl'
 import * as THREE from 'three'
 import { feature } from 'topojson-client'
 import countriesAtlas from 'world-atlas/countries-110m.json'
-import type { Artifact } from '../types/artifact'
+import type { Artifact, JourneyArc } from '../types/artifact'
+import { buildJourneyArc, calculateMidpoint } from '../utils/geo'
 
 export interface GlobeCanvasProps {
   artifacts: readonly Artifact[]
@@ -19,6 +20,12 @@ interface GlobeArtifactPoint {
   museum: string
   city: string
   artifact: Artifact
+}
+
+interface OriginRing {
+  lat: number
+  lng: number
+  site: string
 }
 
 const COLORS = {
@@ -101,14 +108,13 @@ export function GlobeCanvas({
     if (!selectedArtifact) {
       return
     }
-    globeRef.current?.pointOfView(
-      {
-        lat: selectedArtifact.currentLocation.lat,
-        lng: selectedArtifact.currentLocation.lng,
-        altitude: 1.8,
-      },
-      1000,
+    const midpoint = calculateMidpoint(
+      selectedArtifact.currentLocation.lat,
+      selectedArtifact.currentLocation.lng,
+      selectedArtifact.origin.lat,
+      selectedArtifact.origin.lng,
     )
+    globeRef.current?.pointOfView(midpoint, 1000)
   }, [selectedArtifact])
 
   const pointsData = useMemo<GlobeArtifactPoint[]>(
@@ -123,6 +129,25 @@ export function GlobeCanvas({
         artifact,
       })),
     [artifacts],
+  )
+
+  const arcsData = useMemo<JourneyArc[]>(
+    () => (selectedArtifact ? [buildJourneyArc(selectedArtifact)] : []),
+    [selectedArtifact],
+  )
+
+  const ringsData = useMemo<OriginRing[]>(
+    () =>
+      selectedArtifact
+        ? [
+            {
+              lat: selectedArtifact.origin.lat,
+              lng: selectedArtifact.origin.lng,
+              site: selectedArtifact.origin.site,
+            },
+          ]
+        : [],
+    [selectedArtifact],
   )
 
   return (
@@ -163,6 +188,30 @@ export function GlobeCanvas({
         onPointClick={(point) => {
           onSelectArtifact((point as GlobeArtifactPoint).id)
         }}
+        arcsData={arcsData}
+        arcStartLat={(arc) => (arc as JourneyArc).startLat}
+        arcStartLng={(arc) => (arc as JourneyArc).startLng}
+        arcEndLat={(arc) => (arc as JourneyArc).endLat}
+        arcEndLng={(arc) => (arc as JourneyArc).endLng}
+        arcColor={() => [COLORS.terracotta, COLORS.gold]}
+        arcDashLength={0.45}
+        arcDashGap={0.2}
+        arcDashAnimateTime={1800}
+        arcStroke={0.6}
+        arcAltitudeAutoScale={0.35}
+        arcLabel={(arc) => {
+          const item = arc as JourneyArc
+          return `<div style="background:#F7F5F0;color:#1C1917;border:1px solid #C8C2B4;border-radius:8px;padding:6px 10px;font-family:Inter,sans-serif;font-size:11px;box-shadow:0 8px 20px -10px rgba(28,25,23,0.22);">${escapeHtml(item.label)}</div>`
+        }}
+        ringsData={ringsData}
+        ringLat={(ring) => (ring as OriginRing).lat}
+        ringLng={(ring) => (ring as OriginRing).lng}
+        ringColor={() => (t: number) =>
+          `rgba(184, 93, 59, ${Math.max(0, 1 - t).toFixed(3)})`
+        }
+        ringMaxRadius={3.5}
+        ringPropagationSpeed={1.8}
+        ringRepeatPeriod={1200}
       />
     </div>
   )
