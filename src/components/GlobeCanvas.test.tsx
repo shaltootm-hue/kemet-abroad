@@ -47,12 +47,19 @@ interface MockGlobeProps {
 const {
   pointOfViewMock,
   setPixelRatioMock,
+  getMaxAnisotropyMock,
+  mockGlobeMap,
   mockControls,
   capturedProps,
   createEditorialGlobeTextureMock,
 } = vi.hoisted(() => ({
   pointOfViewMock: vi.fn(),
   setPixelRatioMock: vi.fn(),
+  getMaxAnisotropyMock: vi.fn(() => 16),
+  mockGlobeMap: {
+    anisotropy: 1,
+    needsUpdate: false,
+  },
   mockControls: {
     enableDamping: false,
     dampingFactor: 0,
@@ -76,7 +83,11 @@ vi.mock('react-globe.gl', () => {
   const MockGlobe = forwardRef<
     {
       pointOfView: typeof pointOfViewMock
-      renderer: () => { setPixelRatio: typeof setPixelRatioMock }
+      renderer: () => {
+        setPixelRatio: typeof setPixelRatioMock
+        capabilities: { getMaxAnisotropy: typeof getMaxAnisotropyMock }
+      }
+      globeMaterial: () => { map: typeof mockGlobeMap }
       controls: () => typeof mockControls
     },
     MockGlobeProps
@@ -85,7 +96,11 @@ vi.mock('react-globe.gl', () => {
 
     useImperativeHandle(ref, () => ({
       pointOfView: pointOfViewMock,
-      renderer: () => ({ setPixelRatio: setPixelRatioMock }),
+      renderer: () => ({
+        setPixelRatio: setPixelRatioMock,
+        capabilities: { getMaxAnisotropy: getMaxAnisotropyMock },
+      }),
+      globeMaterial: () => ({ map: mockGlobeMap }),
       controls: () => mockControls,
     }))
 
@@ -133,7 +148,10 @@ describe('GlobeCanvas', () => {
     setViewportWidth(1280)
     pointOfViewMock.mockClear()
     setPixelRatioMock.mockClear()
+    getMaxAnisotropyMock.mockClear()
     createEditorialGlobeTextureMock.mockClear()
+    mockGlobeMap.anisotropy = 1
+    mockGlobeMap.needsUpdate = false
     mockControls.enableDamping = false
     mockControls.dampingFactor = 0
     mockControls.rotateSpeed = 1
@@ -261,7 +279,7 @@ describe('GlobeCanvas', () => {
     expect(pointOfViewMock).toHaveBeenCalledWith(expectedMidpoint, 1000)
   })
 
-  it('uses baked 2048x1024 globeImageUrl instead of 3D polygonsData on desktop with antialias and 2x pixelRatio cap', () => {
+  it('uses baked 4096x2048 globeImageUrl with anisotropic filtering, antialias, and 2x pixelRatio cap on desktop', () => {
     Object.defineProperty(window, 'devicePixelRatio', {
       configurable: true,
       writable: true,
@@ -281,12 +299,14 @@ describe('GlobeCanvas', () => {
     expect(setPixelRatioMock).toHaveBeenCalledWith(2)
     expect(mockControls.enableDamping).toBe(true)
     expect(mockControls.dampingFactor).toBe(0.08)
+    expect(mockGlobeMap.anisotropy).toBe(8)
+    expect(mockGlobeMap.needsUpdate).toBe(true)
     expect(capturedProps.current.rendererConfig).toEqual({
       antialias: true,
       powerPreference: 'high-performance',
     })
     expect(capturedProps.current.globeImageUrl).toBe(
-      'data:image/png;base64,TEXTURE_2048x1024',
+      'data:image/png;base64,TEXTURE_4096x2048',
     )
     expect(capturedProps.current.polygonsData).toBeUndefined()
     expect(capturedProps.current.pointResolution).toBe(12)
@@ -294,7 +314,7 @@ describe('GlobeCanvas', () => {
     expect(typeof capturedProps.current.pointLabel).toBe('function')
   })
 
-  it('uses baked 1024x512 globeImageUrl with crisp antialias, 2x pixelRatio, refined pins, and disabled hover tooltips on mobile', () => {
+  it('uses baked 2048x1024 globeImageUrl with anisotropic filtering, antialias, 2x pixelRatio, refined pins, and disabled hover tooltips on mobile', () => {
     setViewportWidth(390)
     Object.defineProperty(window, 'devicePixelRatio', {
       configurable: true,
@@ -327,12 +347,14 @@ describe('GlobeCanvas', () => {
     expect(Number(unselectedPin.getAttribute('data-altitude'))).toBe(0.025)
 
     expect(setPixelRatioMock).toHaveBeenCalledWith(2)
+    expect(mockGlobeMap.anisotropy).toBe(8)
+    expect(mockGlobeMap.needsUpdate).toBe(true)
     expect(capturedProps.current.rendererConfig).toEqual({
       antialias: true,
       powerPreference: 'high-performance',
     })
     expect(capturedProps.current.globeImageUrl).toBe(
-      'data:image/png;base64,TEXTURE_1024x512',
+      'data:image/png;base64,TEXTURE_2048x1024',
     )
     expect(capturedProps.current.polygonsData).toBeUndefined()
     expect(capturedProps.current.pointResolution).toBe(8)
