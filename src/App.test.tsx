@@ -1,7 +1,46 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { forwardRef, useImperativeHandle } from 'react'
+import { describe, expect, it, vi } from 'vitest'
 import App from './App'
+
+interface MockGlobePoint {
+  id: string
+  name: string
+}
+
+interface MockGlobeProps {
+  pointsData?: MockGlobePoint[]
+  onPointClick?: (point: object) => void
+}
+
+vi.mock('react-globe.gl', () => {
+  const MockGlobe = forwardRef<
+    { pointOfView: ReturnType<typeof vi.fn> },
+    MockGlobeProps
+  >((props, ref) => {
+    useImperativeHandle(ref, () => ({
+      pointOfView: vi.fn(),
+    }))
+
+    return (
+      <div data-testid="mock-globe">
+        {(props.pointsData ?? []).map((point) => (
+          <button
+            key={point.id}
+            type="button"
+            data-testid={`globe-pin-${point.id}`}
+            onClick={() => props.onPointClick?.(point)}
+          >
+            {point.name}
+          </button>
+        ))}
+      </div>
+    )
+  })
+
+  return { default: MockGlobe }
+})
 
 describe('App', () => {
   it('renders the Kemet Abroad masthead title and subtitle', () => {
@@ -71,7 +110,9 @@ describe('App', () => {
     const deepDiveButton = screen.getByRole('button', {
       name: /deep dive — provenance & specs/i,
     })
-    expect(screen.queryByText(/Capitulation of Alexandria/i)).not.toBeInTheDocument()
+    expect(
+      screen.queryByText(/Capitulation of Alexandria/i),
+    ).not.toBeInTheDocument()
 
     await user.click(deepDiveButton)
     expect(screen.getByText(/Capitulation of Alexandria/i)).toBeInTheDocument()
@@ -83,5 +124,19 @@ describe('App', () => {
       screen.queryByRole('heading', { name: 'The Rosetta Stone' }),
     ).not.toBeInTheDocument()
     expect(screen.getByText('Start Tour (12)')).toBeInTheDocument()
+  })
+
+  it('opens StoryCard and updates TourBar when clicking a globe pin', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByTestId('globe-pin-dendera-zodiac'))
+
+    expect(
+      screen.getByRole('heading', { name: 'The Dendera Zodiac' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('3 / 12 — The Dendera Zodiac'),
+    ).toBeInTheDocument()
   })
 })

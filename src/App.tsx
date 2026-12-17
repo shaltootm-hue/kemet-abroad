@@ -1,3 +1,4 @@
+import { GlobeCanvas } from './components/GlobeCanvas'
 import { SearchBar } from './components/SearchBar'
 import { StoryCard } from './components/StoryCard'
 import { TourBar } from './components/TourBar'
@@ -19,6 +20,17 @@ export function App() {
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-alabaster text-ink selection:bg-terracotta/15 selection:text-ink">
+      <main
+        aria-label="Interactive 3D globe canvas"
+        className="relative z-0 h-full w-full bg-alabaster"
+      >
+        <GlobeCanvas
+          artifacts={artifacts}
+          selectedArtifact={selectedArtifact}
+          onSelectArtifact={selectArtifact}
+        />
+      </main>
+
       <header className="pointer-events-none absolute top-6 left-6 z-10 max-w-md sm:top-8 sm:left-8">
         <div className="pointer-events-auto border-l-2 border-terracotta pl-4">
           <h1 className="font-serif text-[clamp(1.75rem,1.25rem+1.8vw,2.5rem)] leading-[1.1] font-medium tracking-[-0.02em] text-ink text-balance">
@@ -38,11 +50,6 @@ export function App() {
       </header>
 
       <SearchBar artifacts={artifacts} onSelect={selectArtifact} />
-
-      <main
-        aria-label="Interactive 3D globe canvas"
-        className="h-full w-full bg-alabaster"
-      />
 
       <StoryCard artifact={selectedArtifact} onClose={clearSelection} />
 
