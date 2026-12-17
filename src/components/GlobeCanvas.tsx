@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Globe, { type GlobeMethods } from 'react-globe.gl'
 import * as THREE from 'three'
 import { feature } from 'topojson-client'
@@ -39,6 +39,10 @@ const COLORS = {
   gold: '#C59B27',
 } as const
 
+const MOBILE_BREAKPOINT_PX = 768
+const MOBILE_POV_LAT_OFFSET = 9
+const MOBILE_POV_ALTITUDE_OFFSET = 0.2
+
 const worldTopology = countriesAtlas as unknown as Parameters<typeof feature>[0]
 const countriesObject = (
   countriesAtlas as unknown as {
@@ -58,6 +62,14 @@ function escapeHtml(value: string): string {
     .replaceAll("'", '&#39;')
 }
 
+function isCoarsePointer(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(pointer: coarse)').matches
+  )
+}
+
 export function GlobeCanvas({
   artifacts,
   selectedArtifact,
@@ -68,6 +80,9 @@ export function GlobeCanvas({
     width: typeof window !== 'undefined' ? window.innerWidth : 1280,
     height: typeof window !== 'undefined' ? window.innerHeight : 720,
   }))
+
+  const isMobileViewport = dimensions.width < MOBILE_BREAKPOINT_PX
+  const isTouchOrMobile = isMobileViewport || isCoarsePointer()
 
   const globeMaterial = useMemo(
     () =>
@@ -100,9 +115,39 @@ export function GlobeCanvas({
     }
   }, [])
 
+  const configureGlobePerformanceAndControls = useCallback(() => {
+    const globe = globeRef.current
+    if (!globe) {
+      return
+    }
+
+    const renderer = globe.renderer?.()
+    if (renderer && typeof window !== 'undefined') {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    }
+
+    const controls = globe.controls?.()
+    if (controls) {
+      controls.enableDamping = true
+      controls.dampingFactor = 0.08
+      controls.rotateSpeed = isTouchOrMobile ? 0.65 : 0.85
+    }
+  }, [isTouchOrMobile])
+
   useEffect(() => {
-    globeRef.current?.pointOfView({ lat: 36, lng: 18, altitude: 2.1 }, 0)
-  }, [])
+    configureGlobePerformanceAndControls()
+  }, [configureGlobePerformanceAndControls])
+
+  useEffect(() => {
+    globeRef.current?.pointOfView(
+      {
+        lat: isMobileViewport ? 30 : 36,
+        lng: 18,
+        altitude: isMobileViewport ? 2.35 : 2.1,
+      },
+      0,
+    )
+  }, [isMobileViewport])
 
   useEffect(() => {
     if (!selectedArtifact) {
@@ -114,8 +159,16 @@ export function GlobeCanvas({
       selectedArtifact.origin.lat,
       selectedArtifact.origin.lng,
     )
-    globeRef.current?.pointOfView(midpoint, 1000)
-  }, [selectedArtifact])
+    const targetView = isMobileViewport
+      ? {
+          lat: Math.max(-85, midpoint.lat - MOBILE_POV_LAT_OFFSET),
+          lng: midpoint.lng,
+          altitude: Math.min(2.8, midpoint.altitude + MOBILE_POV_ALTITUDE_OFFSET),
+        }
+      : midpoint
+
+    globeRef.current?.pointOfView(targetView, 1000)
+  }, [selectedArtifact, isMobileViewport])
 
   const pointsData = useMemo<GlobeArtifactPoint[]>(
     () =>
@@ -151,9 +204,13 @@ export function GlobeCanvas({
   )
 
   return (
-    <div className="relative z-0 h-full w-full bg-alabaster">
+    <div
+      data-testid="globe-wrapper"
+      className="globe-canvas-wrapper relative z-0 h-full w-full touch-none overscroll-none bg-alabaster"
+    >
       <Globe
         ref={globeRef}
+        onGlobeReady={configureGlobePerformanceAndControls}
         width={dimensions.width}
         height={dimensions.height}
         backgroundColor={COLORS.alabaster}
@@ -172,14 +229,22 @@ export function GlobeCanvas({
             ? COLORS.gold
             : COLORS.terracotta
         }
-        pointRadius={(point) =>
-          (point as GlobeArtifactPoint).id === selectedArtifact?.id ? 0.58 : 0.4
-        }
-        pointAltitude={(point) =>
-          (point as GlobeArtifactPoint).id === selectedArtifact?.id
-            ? 0.045
-            : 0.025
-        }
+        pointRadius={(point) => {
+          const isSelected =
+            (point as GlobeArtifactPoint).id === selectedArtifact?.id
+          if (isTouchOrMobile) {
+            return isSelected ? 1.45 : 1.1
+          }
+          return isSelected ? 0.58 : 0.4
+        }}
+        pointAltitude={(point) => {
+          const isSelected =
+            (point as GlobeArtifactPoint).id === selectedArtifact?.id
+          if (isTouchOrMobile) {
+            return isSelected ? 0.065 : 0.04
+          }
+          return isSelected ? 0.045 : 0.025
+        }}
         pointResolution={16}
         pointLabel={(point) => {
           const item = point as GlobeArtifactPoint

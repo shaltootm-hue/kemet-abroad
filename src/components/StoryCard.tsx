@@ -2,12 +2,21 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { Artifact } from '../types/artifact'
 import { calculateDistanceKm } from '../utils/geo'
 
+const MOBILE_BREAKPOINT_PX = 768
+
 export interface StoryCardProps {
   artifact: Artifact | null
   onClose: () => void
 }
 
 export function StoryCard({ artifact, onClose }: StoryCardProps) {
+  const [isMobile, setIsMobile] = useState(
+    () =>
+      typeof window !== 'undefined' && window.innerWidth < MOBILE_BREAKPOINT_PX,
+  )
+  const [expandedSheetArtifactId, setExpandedSheetArtifactId] = useState<
+    string | null
+  >(null)
   const [expandedArtifactId, setExpandedArtifactId] = useState<string | null>(
     null,
   )
@@ -16,6 +25,17 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
   >(null)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const deepDiveId = useId()
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT_PX)
+    }
+
+    window.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
 
   useEffect(() => {
     if (scrollContainerRef.current) {
@@ -27,6 +47,7 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
     return null
   }
 
+  const isMobileExpanded = expandedSheetArtifactId === artifact.id
   const isDeepDiveOpen = expandedArtifactId === artifact.id
   const hasImageError = failedImageArtifactId === artifact.id
 
@@ -43,31 +64,138 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
     )
   }
 
+  const handleExpandMobile = () => {
+    setExpandedSheetArtifactId(artifact.id)
+  }
+
+  const handleCollapseMobile = () => {
+    setExpandedSheetArtifactId(null)
+  }
+
+  const closeButton = (
+    <button
+      type="button"
+      onClick={onClose}
+      aria-label="Close artifact details"
+      className="absolute top-2.5 right-2.5 z-20 inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-full border border-hairline bg-alabaster/92 text-ink shadow-xs backdrop-blur-xs transition-colors hover:bg-stone hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        fill="none"
+        className="h-3.5 w-3.5"
+      >
+        <path
+          d="M4 4L12 12M12 4L4 12"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    </button>
+  )
+
+  if (isMobile && !isMobileExpanded) {
+    return (
+      <aside
+        aria-label={`${artifact.name} details`}
+        data-testid="story-card-peek"
+        className="fixed inset-x-3 bottom-20 z-10 flex flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] backdrop-blur-sm"
+      >
+        {closeButton}
+
+        <div className="px-4 pt-2.5 pb-3.5">
+          <button
+            type="button"
+            onClick={handleExpandMobile}
+            aria-label={`Expand ${artifact.name} story`}
+            className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+          >
+            <span
+              aria-hidden="true"
+              className="mx-auto mb-2 block h-1 w-9 rounded-full bg-hairline"
+            />
+            <h2 className="pr-9 font-serif text-[1.15rem] leading-tight font-medium tracking-[-0.015em] text-ink">
+              {artifact.name}
+            </h2>
+            <p className="mt-1 truncate pr-8 font-sans text-xs text-ink-muted">
+              {`${artifact.currentLocation.museum} → ${artifact.origin.site}`}
+            </p>
+          </button>
+
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <p className="inline-flex items-center gap-1.5 border border-gold/50 bg-gold/10 px-2.5 py-0.5 font-sans text-[0.6875rem] font-medium tracking-[0.06em] text-ink uppercase">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-terracotta"
+              />
+              <span>{`${distanceKm.toLocaleString('en-US')} km from origin`}</span>
+            </p>
+
+            <button
+              type="button"
+              onClick={handleExpandMobile}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-terracotta px-3.5 py-1.5 font-sans text-xs font-medium tracking-[0.02em] text-alabaster transition-colors hover:bg-terracotta/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+            >
+              <span>Read Story</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                fill="none"
+                className="h-3.5 w-3.5"
+              >
+                <path
+                  d="M4 10L8 6L12 10"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+    )
+  }
+
   return (
     <aside
       aria-label={`${artifact.name} details`}
-      className="fixed inset-x-3 bottom-20 z-10 flex max-h-[65vh] flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] backdrop-blur-sm md:inset-x-auto md:top-22 md:right-8 md:bottom-auto md:w-[22rem] md:max-h-[calc(100vh-12rem)] lg:w-[24rem]"
+      className="fixed inset-x-3 bottom-20 z-30 flex max-h-[75vh] flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] backdrop-blur-sm md:inset-x-auto md:top-22 md:right-8 md:bottom-auto md:z-10 md:w-[22rem] md:max-h-[calc(100vh-12rem)] lg:w-[24rem]"
     >
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close artifact details"
-        className="absolute top-2.5 right-2.5 z-20 inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-full border border-hairline bg-alabaster/92 text-ink shadow-xs backdrop-blur-xs transition-colors hover:bg-stone hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 16 16"
-          fill="none"
-          className="h-3.5 w-3.5"
-        >
-          <path
-            d="M4 4L12 12M12 4L4 12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
+      {closeButton}
+
+      {isMobile && (
+        <div className="flex shrink-0 items-center justify-between border-b border-hairline/80 bg-alabaster/98 px-4 py-2 pr-12">
+          <button
+            type="button"
+            onClick={handleCollapseMobile}
+            className="inline-flex cursor-pointer items-center gap-1.5 font-sans text-xs font-medium tracking-[0.06em] text-ink-muted uppercase transition-colors hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              className="h-3.5 w-3.5 text-terracotta"
+            >
+              <path
+                d="M4 6L8 10L12 6"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span>Collapse</span>
+          </button>
+          <span
+            aria-hidden="true"
+            className="h-1 w-9 rounded-full bg-hairline"
           />
-        </svg>
-      </button>
+          <span className="w-12" aria-hidden="true" />
+        </div>
+      )}
 
       <div
         ref={scrollContainerRef}

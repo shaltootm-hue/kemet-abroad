@@ -21,6 +21,7 @@
   #root {
     height: 100%;
     margin: 0;
+    overscroll-behavior: none;
   }
 
   body {
@@ -33,3 +34,12 @@
     text-rendering: optimizeLegibility;
   }
 }
+
+.globe-canvas-wrapper,
+.globe-canvas-wrapper canvas {
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+

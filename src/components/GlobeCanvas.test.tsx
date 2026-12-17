@@ -28,25 +28,43 @@ interface MockGlobeProps {
   pointRadius?: (point: object) => number
   pointAltitude?: (point: object) => number
   onPointClick?: (point: object) => void
+  onGlobeReady?: () => void
   polygonsData?: unknown[]
   arcsData?: JourneyArc[]
   ringsData?: MockOriginRing[]
 }
 
-const { pointOfViewMock, capturedProps } = vi.hoisted(() => ({
+const {
+  pointOfViewMock,
+  setPixelRatioMock,
+  mockControls,
+  capturedProps,
+} = vi.hoisted(() => ({
   pointOfViewMock: vi.fn(),
+  setPixelRatioMock: vi.fn(),
+  mockControls: {
+    enableDamping: false,
+    dampingFactor: 0,
+    rotateSpeed: 1,
+  },
   capturedProps: { current: {} as MockGlobeProps },
 }))
 
 vi.mock('react-globe.gl', () => {
   const MockGlobe = forwardRef<
-    { pointOfView: typeof pointOfViewMock },
+    {
+      pointOfView: typeof pointOfViewMock
+      renderer: () => { setPixelRatio: typeof setPixelRatioMock }
+      controls: () => typeof mockControls
+    },
     MockGlobeProps
   >((props, ref) => {
     capturedProps.current = props
 
     useImperativeHandle(ref, () => ({
       pointOfView: pointOfViewMock,
+      renderer: () => ({ setPixelRatio: setPixelRatioMock }),
+      controls: () => mockControls,
     }))
 
     return (
@@ -63,6 +81,8 @@ vi.mock('react-globe.gl', () => {
             type="button"
             data-testid={`globe-pin-${point.id}`}
             data-color={props.pointColor?.(point)}
+            data-radius={props.pointRadius?.(point)}
+            data-altitude={props.pointAltitude?.(point)}
             onClick={() => props.onPointClick?.(point)}
           >
             {point.name}
@@ -77,9 +97,22 @@ vi.mock('react-globe.gl', () => {
 
 const artifacts: Artifact[] = rawArtifacts
 
+function setViewportWidth(width: number) {
+  Object.defineProperty(window, 'innerWidth', {
+    configurable: true,
+    writable: true,
+    value: width,
+  })
+}
+
 describe('GlobeCanvas', () => {
   beforeEach(() => {
+    setViewportWidth(1280)
     pointOfViewMock.mockClear()
+    setPixelRatioMock.mockClear()
+    mockControls.enableDamping = false
+    mockControls.dampingFactor = 0
+    mockControls.rotateSpeed = 1
     capturedProps.current = {}
   })
 
@@ -203,4 +236,65 @@ describe('GlobeCanvas', () => {
 
     expect(pointOfViewMock).toHaveBeenCalledWith(expectedMidpoint, 1000)
   })
+
+  it('applies touch-none and overscroll-none on the globe wrapper and configures renderer pixel ratio and OrbitControls damping', () => {
+    Object.defineProperty(window, 'devicePixelRatio', {
+      configurable: true,
+      writable: true,
+      value: 3,
+    })
+
+    render(
+      <GlobeCanvas
+        artifacts={artifacts}
+        selectedArtifact={null}
+        onSelectArtifact={vi.fn()}
+      />,
+    )
+
+    const wrapper = screen.getByTestId('globe-wrapper')
+    expect(wrapper).toHaveClass('touch-none', 'overscroll-none')
+    expect(setPixelRatioMock).toHaveBeenCalledWith(2)
+    expect(mockControls.enableDamping).toBe(true)
+    expect(mockControls.dampingFactor).toBe(0.08)
+  })
+
+  it('increases pin radius and altitude and offsets pointOfView downward on mobile viewports', () => {
+    setViewportWidth(390)
+
+    const nefertiti = artifacts[1]
+    const expectedMidpoint = calculateMidpoint(
+      nefertiti.currentLocation.lat,
+      nefertiti.currentLocation.lng,
+      nefertiti.origin.lat,
+      nefertiti.origin.lng,
+    )
+
+    render(
+      <GlobeCanvas
+        artifacts={artifacts}
+        selectedArtifact={nefertiti}
+        onSelectArtifact={vi.fn()}
+      />,
+    )
+
+    const selectedPin = screen.getByTestId('globe-pin-bust-of-nefertiti')
+    const unselectedPin = screen.getByTestId('globe-pin-rosetta-stone')
+
+    expect(Number(selectedPin.getAttribute('data-radius'))).toBeGreaterThanOrEqual(
+      1.3,
+    )
+    expect(
+      Number(unselectedPin.getAttribute('data-radius')),
+    ).toBeGreaterThanOrEqual(1.0)
+    expect(
+      Number(unselectedPin.getAttribute('data-altitude')),
+    ).toBeGreaterThan(0.025)
+
+    const lastCall = pointOfViewMock.mock.calls.at(-1)
+    expect(lastCall?.[0].lat).toBeLessThan(expectedMidpoint.lat - 5)
+    expect(lastCall?.[0].lng).toBe(expectedMidpoint.lng)
+    expect(lastCall?.[1]).toBe(1000)
+  })
 })
+

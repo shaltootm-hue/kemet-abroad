@@ -1,8 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Artifact } from '../types/artifact'
 import { StoryCard } from './StoryCard'
+
+function setViewportWidth(width: number) {
+  Object.defineProperty(window, 'innerWidth', {
+    configurable: true,
+    writable: true,
+    value: width,
+  })
+}
 
 const rosettaStone: Artifact = {
   id: 'rosetta-stone',
@@ -61,6 +69,10 @@ const nefertitiBust: Artifact = {
 }
 
 describe('StoryCard', () => {
+  beforeEach(() => {
+    setViewportWidth(1280)
+  })
+
   it('renders nothing when artifact is null', () => {
     const { container } = render(
       <StoryCard artifact={null} onClose={vi.fn()} />,
@@ -151,13 +163,8 @@ describe('StoryCard', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
-  it('places the image and all text inside a single scrollable container while keeping the close button pinned', () => {
+  it('places the image and all text inside a single scrollable container while keeping the close button pinned on desktop', () => {
     render(<StoryCard artifact={rosettaStone} onClose={vi.fn()} />)
-
-    const aside = screen.getByRole('complementary', {
-      name: 'The Rosetta Stone details',
-    })
-    expect(aside).toHaveClass('max-h-[65vh]')
 
     const scrollContainer = screen.getByTestId('story-card-scroll')
     expect(scrollContainer).toHaveClass('overflow-y-auto')
@@ -178,5 +185,70 @@ describe('StoryCard', () => {
     expect(image).toHaveClass('object-cover')
     expect(image.parentElement).toHaveClass('h-40', 'sm:h-44')
   })
+
+  it('defaults to a compact Peek sheet on mobile, expands on Read Story, collapses back to Peek, and resets to Peek when artifact changes', async () => {
+    setViewportWidth(390)
+    const user = userEvent.setup()
+
+    const { rerender } = render(
+      <StoryCard artifact={rosettaStone} onClose={vi.fn()} />,
+    )
+
+    // Default Peek state on mobile
+    expect(
+      screen.getByRole('heading', { name: 'The Rosetta Stone' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('3,345 km from origin')).toBeInTheDocument()
+    expect(screen.getByText(/The British Museum.*Rashid \(Rosetta\)/)).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /read story/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText('Key to deciphering Egyptian hieroglyphs.'),
+    ).not.toBeInTheDocument()
+
+    // Expand to full sheet
+    await user.click(screen.getByRole('button', { name: /read story/i }))
+
+    const aside = screen.getByRole('complementary', {
+      name: 'The Rosetta Stone details',
+    })
+    expect(aside).toHaveClass('max-h-[75vh]')
+    expect(
+      screen.getByText('Key to deciphering Egyptian hieroglyphs.'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'The Rosetta Stone' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /collapse/i }),
+    ).toBeInTheDocument()
+
+    // Collapse back to Peek
+    await user.click(screen.getByRole('button', { name: /collapse/i }))
+    expect(
+      screen.getByRole('button', { name: /read story/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText('Key to deciphering Egyptian hieroglyphs.'),
+    ).not.toBeInTheDocument()
+
+    // Expand again, then change artifact -> should auto-reset to Peek
+    await user.click(screen.getByRole('button', { name: /read story/i }))
+    expect(
+      screen.getByText('Key to deciphering Egyptian hieroglyphs.'),
+    ).toBeInTheDocument()
+
+    rerender(<StoryCard artifact={nefertitiBust} onClose={vi.fn()} />)
+
+    expect(
+      screen.getByRole('heading', { name: 'Bust of Nefertiti' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /read story/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText('Painted limestone portrait bust of Queen Nefertiti.'),
+    ).not.toBeInTheDocument()
+  })
 })
+
 
