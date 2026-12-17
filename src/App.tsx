@@ -1,4 +1,5 @@
 import { SearchBar } from './components/SearchBar'
+import { StoryCard } from './components/StoryCard'
 import { TourBar } from './components/TourBar'
 import rawArtifacts from './data/artifacts.json'
 import { useArtifactSelection } from './hooks/useArtifactSelection'
@@ -11,6 +12,7 @@ export function App() {
     selectedArtifact,
     selectedIndex,
     selectArtifact,
+    clearSelection,
     nextArtifact,
     prevArtifact,
   } = useArtifactSelection(artifacts)
@@ -41,6 +43,8 @@ export function App() {
         aria-label="Interactive 3D globe canvas"
         className="h-full w-full bg-alabaster"
       />
+
+      <StoryCard artifact={selectedArtifact} onClose={clearSelection} />
 
       <TourBar
         selectedArtifact={selectedArtifact}

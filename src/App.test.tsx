@@ -52,4 +52,36 @@ describe('App', () => {
       screen.getByText('2 / 12 — Bust of Nefertiti'),
     ).toBeInTheDocument()
   })
+
+  it('opens StoryCard on selection, reveals Deep Dive provenance on toggle, and hides on close', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(
+      screen.queryByRole('complementary', { name: /details/i }),
+    ).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /next/i }))
+
+    expect(
+      screen.getByRole('heading', { name: 'The Rosetta Stone' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('3,345 km from origin')).toBeInTheDocument()
+
+    const deepDiveButton = screen.getByRole('button', {
+      name: /deep dive — provenance & specs/i,
+    })
+    expect(screen.queryByText(/Capitulation of Alexandria/i)).not.toBeInTheDocument()
+
+    await user.click(deepDiveButton)
+    expect(screen.getByText(/Capitulation of Alexandria/i)).toBeInTheDocument()
+
+    await user.click(
+      screen.getByRole('button', { name: 'Close artifact details' }),
+    )
+    expect(
+      screen.queryByRole('heading', { name: 'The Rosetta Stone' }),
+    ).not.toBeInTheDocument()
+    expect(screen.getByText('Start Tour (12)')).toBeInTheDocument()
+  })
 })
