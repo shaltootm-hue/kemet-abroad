@@ -94,7 +94,7 @@ export function createEditorialGlobeTexture(
 
     ctx.fillStyle = LAND_COLOR
     ctx.strokeStyle = BORDER_COLOR
-    ctx.lineWidth = BORDER_LINE_WIDTH
+    ctx.lineWidth = Math.max(BORDER_LINE_WIDTH, (width / 2048) * 1.1)
 
     for (const feature of countriesGeoJson) {
       const geometry = feature.geometry

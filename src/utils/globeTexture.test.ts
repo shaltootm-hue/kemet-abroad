@@ -98,4 +98,31 @@ describe('createEditorialGlobeTexture', () => {
     expect(fill).toHaveBeenCalled()
     expect(stroke).toHaveBeenCalled()
   })
+
+  it('scales border lineWidth proportionally for higher texture resolutions', () => {
+    const mockCtx = {
+      fillStyle: '',
+      strokeStyle: '',
+      lineWidth: 0,
+      fillRect: vi.fn(),
+      beginPath: vi.fn(),
+      moveTo: vi.fn(),
+      lineTo: vi.fn(),
+      closePath: vi.fn(),
+      fill: vi.fn(),
+      stroke: vi.fn(),
+    } as unknown as CanvasRenderingContext2D
+
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(mockCtx)
+    vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(
+      'data:image/png;base64,MOCK',
+    )
+
+    createEditorialGlobeTexture(sampleFeatures, { width: 2048, height: 1024 })
+    expect(mockCtx.lineWidth).toBeCloseTo(1.1, 5)
+
+    createEditorialGlobeTexture(sampleFeatures, { width: 4096, height: 2048 })
+    expect(mockCtx.lineWidth).toBeCloseTo(2.2, 5)
+  })
 })
+

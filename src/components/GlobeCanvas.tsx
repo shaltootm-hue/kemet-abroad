@@ -92,8 +92,8 @@ export function GlobeCanvas({
       createEditorialGlobeTexture(
         countryPolygons,
         isMobileViewport
-          ? { width: 1024, height: 512 }
-          : { width: 2048, height: 1024 },
+          ? { width: 2048, height: 1024 }
+          : { width: 4096, height: 2048 },
       ),
     [isMobileViewport],
   )
@@ -137,6 +137,30 @@ export function GlobeCanvas({
     [],
   )
 
+  const applyTextureAnisotropy = useCallback((): boolean => {
+    const globe = globeRef.current as
+      | (GlobeMethods & { globeMaterial?: () => THREE.Material })
+      | undefined
+    if (!globe) {
+      return false
+    }
+
+    const renderer = globe.renderer?.()
+    const maxAnisotropy = renderer?.capabilities?.getMaxAnisotropy?.()
+    const material = globe.globeMaterial?.() as
+      | THREE.MeshPhongMaterial
+      | undefined
+    const map = material?.map
+
+    if (!map || typeof maxAnisotropy !== 'number') {
+      return false
+    }
+
+    map.anisotropy = Math.min(maxAnisotropy, 8)
+    map.needsUpdate = true
+    return true
+  }, [])
+
   const configureGlobePerformanceAndControls = useCallback(() => {
     const globe = globeRef.current
     if (!globe) {
@@ -154,11 +178,36 @@ export function GlobeCanvas({
       controls.dampingFactor = 0.08
       controls.rotateSpeed = isTouchOrMobile ? 0.65 : 0.85
     }
-  }, [isTouchOrMobile])
+
+    applyTextureAnisotropy()
+  }, [applyTextureAnisotropy, isTouchOrMobile])
 
   useEffect(() => {
     configureGlobePerformanceAndControls()
   }, [configureGlobePerformanceAndControls])
+
+  useEffect(() => {
+    if (!globeTextureUrl || applyTextureAnisotropy()) {
+      return
+    }
+
+    let frameId = 0
+    let attempts = 0
+    const maxAttempts = 60
+
+    const pollForLoadedMap = () => {
+      attempts += 1
+      if (applyTextureAnisotropy() || attempts >= maxAttempts) {
+        return
+      }
+      frameId = window.requestAnimationFrame(pollForLoadedMap)
+    }
+
+    frameId = window.requestAnimationFrame(pollForLoadedMap)
+    return () => {
+      window.cancelAnimationFrame(frameId)
+    }
+  }, [globeTextureUrl, applyTextureAnisotropy])
 
   useEffect(() => {
     globeRef.current?.pointOfView(
