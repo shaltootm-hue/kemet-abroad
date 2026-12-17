@@ -4,7 +4,7 @@
     "name": "The Rosetta Stone",
     "era": "Ptolemaic Period, 196 BCE",
     "shortStory": "Carved with a royal decree issued for Ptolemy V in three scripts—hieroglyphs, Demotic, and Ancient Greek—this granodiorite stele became the key to deciphering ancient Egyptian writing. Discovered by French soldiers building fortifications near Rashid in 1799, it enabled Jean-François Champollion to crack the hieroglyphic code in 1822.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/800px-Rosetta_Stone.JPG",
+    "imageUrl": "/images/artifacts/rosetta-stone.jpg",
     "origin": {
       "site": "Rashid (Rosetta)",
       "region": "Nile Delta, Egypt",
@@ -31,7 +31,7 @@
     "name": "Bust of Nefertiti",
     "era": "New Kingdom, 18th Dynasty (Amarna Period, c. 1345 BCE)",
     "shortStory": "Crafted in the workshop of the royal sculptor Thutmose, this painted limestone bust of Great Royal Wife Nefertiti is celebrated as one of the most iconic portraits of antiquity. Its symmetrical poise, vibrant surviving pigments, and distinctive flat-topped blue crown have made it a global symbol of ancient Egyptian artistry.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Nofretete_Neues_Museum.jpg/800px-Nofretete_Neues_Museum.jpg",
+    "imageUrl": "/images/artifacts/bust-of-nefertiti.jpg",
     "origin": {
       "site": "Tell el-Amarna",
       "region": "Minya, Middle Egypt",
@@ -58,7 +58,7 @@
     "name": "The Dendera Zodiac",
     "era": "Late Ptolemaic Period, c. 50 BCE",
     "shortStory": "Originally carved into the ceiling of an Osiris chapel atop the Temple of Hathor at Dendera, this circular bas-relief is a rare ancient planisphere mapping the northern sky. It fuses traditional Egyptian decan constellations with Babylonian-Greek zodiac signs, offering a unique window into late Egyptian astronomy.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Zodiaque_de_Dend%C3%A9ra.jpg/800px-Zodiaque_de_Dend%C3%A9ra.jpg",
+    "imageUrl": "/images/artifacts/dendera-zodiac.jpg",
     "origin": {
       "site": "Temple of Hathor, Dendera",
       "region": "Qena, Upper Egypt",
@@ -85,7 +85,7 @@
     "name": "The Seated Scribe",
     "era": "Old Kingdom, 4th or 5th Dynasty (c. 2600–2350 BCE)",
     "shortStory": "Discovered at Saqqara by Auguste Mariette in 1850, this painted limestone statue captures a high-ranking scribe mid-work, holding a half-unrolled papyrus scroll. His alert posture, lifelike inlaid eyes, and unidealized physique stand out from the more rigid royal statuary of the Old Kingdom.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/The_seated_scribe-E_3023-IMG_4267-gradient.jpg/800px-The_seated_scribe-E_3023-IMG_4267-gradient.jpg",
+    "imageUrl": "/images/artifacts/seated-scribe.jpg",
     "origin": {
       "site": "Saqqara Necropolis",
       "region": "Giza, Lower Egypt",
@@ -112,7 +112,7 @@
     "name": "The Luxor Obelisk",
     "era": "New Kingdom, 19th Dynasty (Reign of Ramesses II, c. 1250 BCE)",
     "shortStory": "Once standing as the western twin at the entrance of Luxor Temple, this towering pink granite obelisk is inscribed with hieroglyphs praising the military triumphs and piety of Ramesses II. Today it anchors the center of Paris's Place de la Concorde, topped with a gleaming 20th-century gilded pyramidion.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Obelisque_Concorde_Paris.jpg/800px-Obelisque_Concorde_Paris.jpg",
+    "imageUrl": "/images/artifacts/luxor-obelisk.jpg",
     "origin": {
       "site": "Luxor Temple",
       "region": "Luxor, Upper Egypt",
@@ -139,7 +139,7 @@
     "name": "Bust of Prince Ankhhaf",
     "era": "Old Kingdom, 4th Dynasty (c. 2520 BCE)",
     "shortStory": "Portraying the vizier and royal prince who oversaw the construction of the Great Pyramid of Khufu, this bust is a rare masterpiece of Old Kingdom realism. Instead of an idealized youthful face, the sculptor rendered sagging eyelids, subtle wrinkles, and quiet authority.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Ankhhaf_MFA.jpg/800px-Ankhhaf_MFA.jpg",
+    "imageUrl": "/images/artifacts/bust-of-ankhhaf.jpg",
     "origin": {
       "site": "Giza Plateau (Tomb G 7510)",
       "region": "Giza, Lower Egypt",
@@ -166,7 +166,7 @@
     "name": "The Temple of Dendur",
     "era": "Roman Period (Reign of Augustus, c. 15 BCE)",
     "shortStory": "Built in Nubia along the Nile to honor the goddess Isis and two deified local brothers, this sandstone temple stood for two millennia before the Aswan High Dam threatened to submerge it. Dismantled into 640 blocks, it was reassembled inside a sunlit glass wing at New York's Metropolitan Museum of Art.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Temple_of_Dendur_MET_DP251139.jpg/800px-Temple_of_Dendur_MET_DP251139.jpg",
+    "imageUrl": "/images/artifacts/temple-of-dendur.jpg",
     "origin": {
       "site": "Dendur (Lower Nubia)",
       "region": "Aswan, Upper Egypt",
@@ -193,7 +193,7 @@
     "name": "The Temple of Debod",
     "era": "Ptolemaic / Meroitic Period (2nd Century BCE)",
     "shortStory": "Originally dedicated to the gods Amun and Isis south of Aswan, the Temple of Debod was rescued from the rising waters of Lake Nasser in the 1960s. Reconstructed stone by stone in a Madrid hilltop park, it remains one of the few complete ancient Egyptian temples standing outdoors in Europe.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Templo_de_Debod%2C_Madrid%2C_Espa%C3%B1a%2C_2014_01.jpg/800px-Templo_de_Debod%2C_Madrid%2C_Espa%C3%B1a%2C_2014_01.jpg",
+    "imageUrl": "/images/artifacts/temple-of-debod.jpg",
     "origin": {
       "site": "Debod (Lower Nubia)",
       "region": "Aswan, Upper Egypt",
@@ -220,7 +220,7 @@
     "name": "Statue of Hemiunu",
     "era": "Old Kingdom, 4th Dynasty (c. 2570 BCE)",
     "shortStory": "Widely believed to be the chief architect of the Great Pyramid of Giza, Vizier Hemiunu is depicted seated in life-size limestone with striking naturalism. His heavy, prosperous build was not a flaw—it was a deliberate Old Kingdom visual marker of wealth, high office, and abundance.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Hemiunu.jpg/800px-Hemiunu.jpg",
+    "imageUrl": "/images/artifacts/statue-of-hemiunu.jpg",
     "origin": {
       "site": "Giza Plateau (Mastaba G 4000)",
       "region": "Giza, Lower Egypt",
@@ -247,7 +247,7 @@
     "name": "The Younger Memnon (Ramesses II)",
     "era": "New Kingdom, 19th Dynasty (c. 1250 BCE)",
     "shortStory": "This colossal 7.25-ton upper torso of Pharaoh Ramesses II once guarded the Ramesseum in ancient Thebes. Its dramatic 1816 removal and arrival in London sparked a wave of European 'Egyptomania' and inspired Percy Bysshe Shelley's famous sonnet 'Ozymandias.'",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/British_Museum_Egypt_033.jpg/800px-British_Museum_Egypt_033.jpg",
+    "imageUrl": "/images/artifacts/younger-memnon.jpg",
     "origin": {
       "site": "The Ramesseum, West Bank",
       "region": "Luxor, Upper Egypt",
@@ -274,7 +274,7 @@
     "name": "Sarcophagus of Seti I",
     "era": "New Kingdom, 19th Dynasty (c. 1279 BCE)",
     "shortStory": "Carved from a single monolithic block of translucent Egyptian calcite alabaster, this royal sarcophagus is covered inside and out with intricate blue-inlaid spells from the Book of Gates. When lit from within, its walls glow—an extraordinary testament to New Kingdom funerary craftsmanship.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Sarcophagus_of_Seti_I_at_Sir_John_Soane%27s_Museum.jpg/800px-Sarcophagus_of_Seti_I_at_Sir_John_Soane%27s_Museum.jpg",
+    "imageUrl": "/images/artifacts/sarcophagus-of-seti-i.jpg",
     "origin": {
       "site": "Valley of the Kings (Tomb KV17)",
       "region": "Luxor, Upper Egypt",
@@ -301,7 +301,7 @@
     "name": "Tomb Assemblage of Kha & Merit",
     "era": "New Kingdom, 18th Dynasty (c. 1400–1350 BCE)",
     "shortStory": "Found completely sealed and untouched in 1906, the tomb of royal architect Kha and his wife Merit yielded over 500 everyday objects—from linen garments and cosmetics to furniture and an intact Book of the Dead. It remains the most complete non-royal burial ever discovered from ancient Egypt.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Museo_Egizio_Torino_-_Tomba_di_Kha_e_Merit.jpg/800px-Museo_Egizio_Torino_-_Tomba_di_Kha_e_Merit.jpg",
+    "imageUrl": "/images/artifacts/tomb-of-kha-and-merit.jpg",
     "origin": {
       "site": "Deir el-Medina (Tomb TT8)",
       "region": "Luxor, Upper Egypt",

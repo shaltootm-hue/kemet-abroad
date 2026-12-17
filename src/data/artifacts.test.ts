@@ -3,6 +3,7 @@ import rawArtifacts from './artifacts.json'
 import type { Artifact } from '../types/artifact'
 
 const artifacts: Artifact[] = rawArtifacts
+const bundledArtifactImages = import.meta.glob('/public/images/artifacts/*.jpg')
 
 describe('artifacts dataset', () => {
   it('contains exactly 12 artifacts with unique ids', () => {
@@ -42,4 +43,15 @@ describe('artifacts dataset', () => {
       expect(artifact.deepDive.repatriationStatus.trim().length).toBeGreaterThan(0)
     }
   })
+
+  it('uses bundled local image assets that exist in public/images/artifacts', () => {
+    for (const artifact of artifacts) {
+      expect(artifact.imageUrl).toBe(`/images/artifacts/${artifact.id}.jpg`)
+      expect(
+        bundledArtifactImages[`/public${artifact.imageUrl}`],
+        `Missing image file for ${artifact.id}`,
+      ).toBeDefined()
+    }
+  })
 })
+

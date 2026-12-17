@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { Artifact } from '../types/artifact'
 import { calculateDistanceKm } from '../utils/geo'
 
@@ -14,7 +14,14 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
   const [failedImageArtifactId, setFailedImageArtifactId] = useState<
     string | null
   >(null)
+  const scrollContainerRef = useRef<HTMLDivElement>(null)
   const deepDiveId = useId()
+
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0
+    }
+  }, [artifact?.id])
 
   if (!artifact) {
     return null
@@ -39,84 +46,89 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
   return (
     <aside
       aria-label={`${artifact.name} details`}
-      className="fixed inset-x-3 bottom-20 z-10 flex max-h-[52vh] flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] backdrop-blur-sm md:inset-x-auto md:top-22 md:right-8 md:bottom-auto md:w-[22rem] md:max-h-[calc(100vh-12rem)] lg:w-[24rem]"
+      className="fixed inset-x-3 bottom-20 z-10 flex max-h-[65vh] flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] backdrop-blur-sm md:inset-x-auto md:top-22 md:right-8 md:bottom-auto md:w-[22rem] md:max-h-[calc(100vh-12rem)] lg:w-[24rem]"
     >
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-hairline bg-stone/70">
-        {hasImageError ? (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-stone/80 px-6 text-center">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 32 32"
-              fill="none"
-              className="h-7 w-7 text-terracotta/70"
-            >
-              <circle
-                cx="16"
-                cy="16"
-                r="11"
-                stroke="currentColor"
-                strokeWidth="1.25"
-              />
-              <ellipse
-                cx="16"
-                cy="16"
-                rx="5"
-                ry="11"
-                stroke="currentColor"
-                strokeWidth="1.1"
-              />
-              <line
-                x1="5"
-                y1="16"
-                x2="27"
-                y2="16"
-                stroke="currentColor"
-                strokeWidth="1.1"
-              />
-            </svg>
-            <p className="font-serif text-sm italic text-ink-muted">
-              Archival plate unavailable
-            </p>
-          </div>
-        ) : (
-          <img
-            src={artifact.imageUrl}
-            alt={artifact.name}
-            onError={() => setFailedImageArtifactId(artifact.id)}
-            className="h-full w-full object-cover"
-          />
-        )}
-
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close artifact details"
-          className="absolute top-3 right-3 inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-full border border-hairline bg-alabaster/90 text-ink shadow-xs backdrop-blur-xs transition-colors hover:bg-stone hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close artifact details"
+        className="absolute top-2.5 right-2.5 z-20 inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-full border border-hairline bg-alabaster/92 text-ink shadow-xs backdrop-blur-xs transition-colors hover:bg-stone hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          fill="none"
+          className="h-3.5 w-3.5"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            fill="none"
-            className="h-3.5 w-3.5"
-          >
-            <path
-              d="M4 4L12 12M12 4L4 12"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
+          <path
+            d="M4 4L12 12M12 4L4 12"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      </button>
+
+      <div
+        ref={scrollContainerRef}
+        data-testid="story-card-scroll"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+      >
+        <div className="h-40 w-full overflow-hidden border-b border-hairline bg-stone/70 sm:h-44">
+          {hasImageError ? (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-stone/80 px-6 text-center">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 32 32"
+                fill="none"
+                className="h-7 w-7 text-terracotta/70"
+              >
+                <circle
+                  cx="16"
+                  cy="16"
+                  r="11"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                />
+                <ellipse
+                  cx="16"
+                  cy="16"
+                  rx="5"
+                  ry="11"
+                  stroke="currentColor"
+                  strokeWidth="1.1"
+                />
+                <line
+                  x1="5"
+                  y1="16"
+                  x2="27"
+                  y2="16"
+                  stroke="currentColor"
+                  strokeWidth="1.1"
+                />
+              </svg>
+              <p className="font-serif text-sm italic text-ink-muted">
+                Archival plate unavailable
+              </p>
+            </div>
+          ) : (
+            <img
+              src={artifact.imageUrl}
+              alt={artifact.name}
+              onError={() => setFailedImageArtifactId(artifact.id)}
+              className="h-full w-full object-cover object-[center_25%]"
             />
-          </svg>
-        </button>
-      </div>
+          )}
+        </div>
 
-      <div className="overflow-y-auto px-5 py-4">
-        <p className="font-sans text-[0.6875rem] font-medium tracking-[0.1em] text-terracotta uppercase">
-          {artifact.era}
-        </p>
+        <div className="px-5 py-4">
+          <p className="font-sans text-[0.6875rem] font-medium tracking-[0.1em] text-terracotta uppercase">
+            {artifact.era}
+          </p>
 
-        <h2 className="mt-1 font-serif text-[1.45rem] leading-[1.18] font-medium tracking-[-0.015em] text-ink text-balance">
-          {artifact.name}
-        </h2>
+          <h2 className="mt-1 font-serif text-[1.45rem] leading-[1.18] font-medium tracking-[-0.015em] text-ink text-balance">
+            {artifact.name}
+          </h2>
 
         <p className="mt-2.5 inline-flex items-center gap-1.5 border border-gold/50 bg-gold/10 px-2.5 py-0.5 font-sans text-[0.6875rem] font-medium tracking-[0.06em] text-ink uppercase">
           <span
@@ -228,6 +240,7 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
               </div>
             </dl>
           )}
+        </div>
         </div>
       </div>
     </aside>

@@ -150,4 +150,33 @@ describe('StoryCard', () => {
 
     expect(onClose).toHaveBeenCalledTimes(1)
   })
+
+  it('places the image and all text inside a single scrollable container while keeping the close button pinned', () => {
+    render(<StoryCard artifact={rosettaStone} onClose={vi.fn()} />)
+
+    const aside = screen.getByRole('complementary', {
+      name: 'The Rosetta Stone details',
+    })
+    expect(aside).toHaveClass('max-h-[65vh]')
+
+    const scrollContainer = screen.getByTestId('story-card-scroll')
+    expect(scrollContainer).toHaveClass('overflow-y-auto')
+
+    const image = screen.getByRole('img', { name: 'The Rosetta Stone' })
+    const heading = screen.getByRole('heading', { name: 'The Rosetta Stone' })
+    const deepDiveToggle = screen.getByRole('button', {
+      name: /deep dive — provenance & specs/i,
+    })
+    const closeButton = screen.getByRole('button', {
+      name: 'Close artifact details',
+    })
+
+    expect(scrollContainer).toContainElement(image)
+    expect(scrollContainer).toContainElement(heading)
+    expect(scrollContainer).toContainElement(deepDiveToggle)
+    expect(scrollContainer).not.toContainElement(closeButton)
+    expect(image).toHaveClass('object-cover')
+    expect(image.parentElement).toHaveClass('h-40', 'sm:h-44')
+  })
 })
+
