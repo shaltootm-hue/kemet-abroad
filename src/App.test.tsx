@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from './App'
 
@@ -18,5 +19,20 @@ describe('App', () => {
     render(<App />)
 
     expect(screen.getByText(/12 masterpieces mapped/i)).toBeInTheDocument()
+  })
+
+  it('starts the guided tour on Next and wraps to 12 / 12 on Previous', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(screen.getByText('Start Tour (12)')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /next/i }))
+    expect(
+      screen.getByText('1 / 12 — The Rosetta Stone'),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /previous/i }))
+    expect(screen.getByText(/12 \/ 12 — /)).toBeInTheDocument()
   })
 })

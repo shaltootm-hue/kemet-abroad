@@ -1,9 +1,14 @@
+import { TourBar } from './components/TourBar'
 import rawArtifacts from './data/artifacts.json'
+import { useArtifactSelection } from './hooks/useArtifactSelection'
 import type { Artifact } from './types/artifact'
 
 const artifacts: Artifact[] = rawArtifacts
 
 export function App() {
+  const { selectedArtifact, selectedIndex, nextArtifact, prevArtifact } =
+    useArtifactSelection(artifacts)
+
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-alabaster text-ink selection:bg-terracotta/15 selection:text-ink">
       <header className="pointer-events-none absolute top-6 left-6 z-10 max-w-md sm:top-8 sm:left-8">
@@ -27,6 +32,14 @@ export function App() {
       <main
         aria-label="Interactive 3D globe canvas"
         className="h-full w-full bg-alabaster"
+      />
+
+      <TourBar
+        selectedArtifact={selectedArtifact}
+        selectedIndex={selectedIndex}
+        total={artifacts.length}
+        onPrev={prevArtifact}
+        onNext={nextArtifact}
       />
     </div>
   )
