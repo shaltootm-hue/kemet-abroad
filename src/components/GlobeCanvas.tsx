@@ -5,6 +5,10 @@ import { feature } from 'topojson-client'
 import countriesAtlas from 'world-atlas/countries-110m.json'
 import type { Artifact, JourneyArc } from '../types/artifact'
 import { buildJourneyArc, calculateMidpoint } from '../utils/geo'
+import {
+  createEditorialGlobeTexture,
+  type CountryGeoJsonFeature,
+} from '../utils/globeTexture'
 
 export interface GlobeCanvasProps {
   artifacts: readonly Artifact[]
@@ -30,11 +34,8 @@ interface OriginRing {
 
 const COLORS = {
   alabaster: '#F7F5F0',
-  ocean: '#EDEAE2',
-  oceanEmissive: '#E7E3D8',
-  stone: '#E5E0D5',
-  stoneSide: '#DCD7CA',
-  hairline: '#C8C2B4',
+  surfaceWhite: '#FFFFFF',
+  oceanEmissive: '#F2EFE8',
   terracotta: '#B85D3B',
   gold: '#C59B27',
 } as const
@@ -50,8 +51,10 @@ const countriesObject = (
   }
 ).objects.countries
 const countriesCollection = feature(worldTopology, countriesObject)
-const countryPolygons: object[] =
-  'features' in countriesCollection ? countriesCollection.features : []
+const countryPolygons: CountryGeoJsonFeature[] =
+  'features' in countriesCollection
+    ? (countriesCollection.features as CountryGeoJsonFeature[])
+    : []
 
 function escapeHtml(value: string): string {
   return value
@@ -84,13 +87,24 @@ export function GlobeCanvas({
   const isMobileViewport = dimensions.width < MOBILE_BREAKPOINT_PX
   const isTouchOrMobile = isMobileViewport || isCoarsePointer()
 
+  const globeTextureUrl = useMemo(
+    () =>
+      createEditorialGlobeTexture(
+        countryPolygons,
+        isMobileViewport
+          ? { width: 1024, height: 512 }
+          : { width: 2048, height: 1024 },
+      ),
+    [isMobileViewport],
+  )
+
   const globeMaterial = useMemo(
     () =>
       new THREE.MeshPhongMaterial({
-        color: COLORS.ocean,
+        color: COLORS.surfaceWhite,
         emissive: COLORS.oceanEmissive,
-        emissiveIntensity: 0.16,
-        shininess: 6,
+        emissiveIntensity: 0.12,
+        shininess: 4,
       }),
     [],
   )
@@ -117,10 +131,10 @@ export function GlobeCanvas({
 
   const rendererConfig = useMemo(
     () => ({
-      antialias: !isMobileViewport,
+      antialias: true,
       powerPreference: 'high-performance' as const,
     }),
-    [isMobileViewport],
+    [],
   )
 
   const configureGlobePerformanceAndControls = useCallback(() => {
@@ -131,10 +145,7 @@ export function GlobeCanvas({
 
     const renderer = globe.renderer?.()
     if (renderer && typeof window !== 'undefined') {
-      const maxPixelRatio = isMobileViewport ? 1.25 : 2
-      renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio || 1, maxPixelRatio),
-      )
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
     }
 
     const controls = globe.controls?.()
@@ -143,7 +154,7 @@ export function GlobeCanvas({
       controls.dampingFactor = 0.08
       controls.rotateSpeed = isTouchOrMobile ? 0.65 : 0.85
     }
-  }, [isMobileViewport, isTouchOrMobile])
+  }, [isTouchOrMobile])
 
   useEffect(() => {
     configureGlobePerformanceAndControls()
@@ -226,14 +237,9 @@ export function GlobeCanvas({
         width={dimensions.width}
         height={dimensions.height}
         backgroundColor={COLORS.alabaster}
+        globeImageUrl={globeTextureUrl}
         globeMaterial={globeMaterial}
         showAtmosphere={false}
-        polygonsData={countryPolygons}
-        polygonCapColor={() => COLORS.stone}
-        polygonSideColor={() => COLORS.stoneSide}
-        polygonStrokeColor={() => COLORS.hairline}
-        polygonAltitude={isMobileViewport ? 0 : 0.006}
-        polygonCapCurvatureResolution={isMobileViewport ? 10 : 5}
         pointsData={pointsData}
         pointLat={(point) => (point as GlobeArtifactPoint).lat}
         pointLng={(point) => (point as GlobeArtifactPoint).lng}

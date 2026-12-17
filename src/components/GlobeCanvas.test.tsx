@@ -23,6 +23,7 @@ interface MockOriginRing {
 
 interface MockGlobeProps {
   backgroundColor?: string
+  globeImageUrl?: string
   rendererConfig?: {
     antialias?: boolean
     powerPreference?: string
@@ -48,6 +49,7 @@ const {
   setPixelRatioMock,
   mockControls,
   capturedProps,
+  createEditorialGlobeTextureMock,
 } = vi.hoisted(() => ({
   pointOfViewMock: vi.fn(),
   setPixelRatioMock: vi.fn(),
@@ -57,6 +59,17 @@ const {
     rotateSpeed: 1,
   },
   capturedProps: { current: {} as MockGlobeProps },
+  createEditorialGlobeTextureMock: vi.fn(
+    (
+      _countries: unknown,
+      options?: { width?: number; height?: number },
+    ) =>
+      `data:image/png;base64,TEXTURE_${options?.width ?? 2048}x${options?.height ?? 1024}`,
+  ),
+}))
+
+vi.mock('../utils/globeTexture', () => ({
+  createEditorialGlobeTexture: createEditorialGlobeTextureMock,
 }))
 
 vi.mock('react-globe.gl', () => {
@@ -80,6 +93,7 @@ vi.mock('react-globe.gl', () => {
       <div
         data-testid="mock-globe"
         data-background={props.backgroundColor}
+        data-globe-image-url={props.globeImageUrl ?? ''}
         data-polygons-count={props.polygonsData?.length ?? 0}
         data-arcs-count={props.arcsData?.length ?? 0}
         data-rings-count={props.ringsData?.length ?? 0}
@@ -119,6 +133,7 @@ describe('GlobeCanvas', () => {
     setViewportWidth(1280)
     pointOfViewMock.mockClear()
     setPixelRatioMock.mockClear()
+    createEditorialGlobeTextureMock.mockClear()
     mockControls.enableDamping = false
     mockControls.dampingFactor = 0
     mockControls.rotateSpeed = 1
@@ -246,7 +261,7 @@ describe('GlobeCanvas', () => {
     expect(pointOfViewMock).toHaveBeenCalledWith(expectedMidpoint, 1000)
   })
 
-  it('applies desktop WebGL quality profile, touch-none/overscroll-none wrapper, and OrbitControls damping', () => {
+  it('uses baked 2048x1024 globeImageUrl instead of 3D polygonsData on desktop with antialias and 2x pixelRatio cap', () => {
     Object.defineProperty(window, 'devicePixelRatio', {
       configurable: true,
       writable: true,
@@ -270,14 +285,16 @@ describe('GlobeCanvas', () => {
       antialias: true,
       powerPreference: 'high-performance',
     })
-    expect(capturedProps.current.polygonAltitude).toBe(0.006)
-    expect(capturedProps.current.polygonCapCurvatureResolution).toBe(5)
+    expect(capturedProps.current.globeImageUrl).toBe(
+      'data:image/png;base64,TEXTURE_2048x1024',
+    )
+    expect(capturedProps.current.polygonsData).toBeUndefined()
     expect(capturedProps.current.pointResolution).toBe(12)
     expect(capturedProps.current.arcCurveResolution).toBe(64)
     expect(typeof capturedProps.current.pointLabel).toBe('function')
   })
 
-  it('applies mobile WebGL performance profile, refined pins, disabled hover tooltips, and snappier offset pointOfView on mobile viewports', () => {
+  it('uses baked 1024x512 globeImageUrl with crisp antialias, 2x pixelRatio, refined pins, and disabled hover tooltips on mobile', () => {
     setViewportWidth(390)
     Object.defineProperty(window, 'devicePixelRatio', {
       configurable: true,
@@ -309,13 +326,15 @@ describe('GlobeCanvas', () => {
     expect(Number(selectedPin.getAttribute('data-altitude'))).toBe(0.045)
     expect(Number(unselectedPin.getAttribute('data-altitude'))).toBe(0.025)
 
-    expect(setPixelRatioMock).toHaveBeenCalledWith(1.25)
+    expect(setPixelRatioMock).toHaveBeenCalledWith(2)
     expect(capturedProps.current.rendererConfig).toEqual({
-      antialias: false,
+      antialias: true,
       powerPreference: 'high-performance',
     })
-    expect(capturedProps.current.polygonAltitude).toBe(0)
-    expect(capturedProps.current.polygonCapCurvatureResolution).toBe(10)
+    expect(capturedProps.current.globeImageUrl).toBe(
+      'data:image/png;base64,TEXTURE_1024x512',
+    )
+    expect(capturedProps.current.polygonsData).toBeUndefined()
     expect(capturedProps.current.pointResolution).toBe(8)
     expect(capturedProps.current.arcCurveResolution).toBe(32)
     expect(capturedProps.current.pointLabel).toBeUndefined()
