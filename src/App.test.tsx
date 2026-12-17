@@ -35,4 +35,21 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: /previous/i }))
     expect(screen.getByText(/12 \/ 12 — /)).toBeInTheDocument()
   })
+
+  it('selects an artifact from the search bar and updates the TourBar', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const searchInput = screen.getByRole('searchbox', {
+      name: /search artifacts/i,
+    })
+    await user.type(searchInput, 'Nefertiti')
+    await user.click(
+      screen.getByRole('option', { name: /bust of nefertiti/i }),
+    )
+
+    expect(
+      screen.getByText('2 / 12 — Bust of Nefertiti'),
+    ).toBeInTheDocument()
+  })
 })

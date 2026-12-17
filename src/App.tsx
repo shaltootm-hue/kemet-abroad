@@ -1,3 +1,4 @@
+import { SearchBar } from './components/SearchBar'
 import { TourBar } from './components/TourBar'
 import rawArtifacts from './data/artifacts.json'
 import { useArtifactSelection } from './hooks/useArtifactSelection'
@@ -6,8 +7,13 @@ import type { Artifact } from './types/artifact'
 const artifacts: Artifact[] = rawArtifacts
 
 export function App() {
-  const { selectedArtifact, selectedIndex, nextArtifact, prevArtifact } =
-    useArtifactSelection(artifacts)
+  const {
+    selectedArtifact,
+    selectedIndex,
+    selectArtifact,
+    nextArtifact,
+    prevArtifact,
+  } = useArtifactSelection(artifacts)
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-alabaster text-ink selection:bg-terracotta/15 selection:text-ink">
@@ -28,6 +34,8 @@ export function App() {
           </p>
         </div>
       </header>
+
+      <SearchBar artifacts={artifacts} onSelect={selectArtifact} />
 
       <main
         aria-label="Interactive 3D globe canvas"
