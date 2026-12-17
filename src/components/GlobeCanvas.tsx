@@ -246,23 +246,24 @@ export function GlobeCanvas({
           const isSelected =
             (point as GlobeArtifactPoint).id === selectedArtifact?.id
           if (isTouchOrMobile) {
-            return isSelected ? 1.45 : 1.1
+            return isSelected ? 1.0 : 0.75
           }
           return isSelected ? 0.58 : 0.4
         }}
-        pointAltitude={(point) => {
-          const isSelected =
-            (point as GlobeArtifactPoint).id === selectedArtifact?.id
-          if (isTouchOrMobile) {
-            return isSelected ? 0.065 : 0.04
-          }
-          return isSelected ? 0.045 : 0.025
-        }}
+        pointAltitude={(point) =>
+          (point as GlobeArtifactPoint).id === selectedArtifact?.id
+            ? 0.045
+            : 0.025
+        }
         pointResolution={isMobileViewport ? 8 : 12}
-        pointLabel={(point) => {
-          const item = point as GlobeArtifactPoint
-          return `<div style="background:#F7F5F0;color:#1C1917;border:1px solid #C8C2B4;border-radius:8px;padding:6px 10px;font-family:Inter,sans-serif;box-shadow:0 8px 20px -10px rgba(28,25,23,0.22);"><div style="font-family:Newsreader,Georgia,serif;font-size:13px;font-weight:500;line-height:1.25;">${escapeHtml(item.name)}</div><div style="font-size:11px;color:#57534E;margin-top:2px;">${escapeHtml(item.museum)} &middot; ${escapeHtml(item.city)}</div></div>`
-        }}
+        pointLabel={
+          isTouchOrMobile
+            ? undefined
+            : (point) => {
+                const item = point as GlobeArtifactPoint
+                return `<div style="background:#F7F5F0;color:#1C1917;border:1px solid #C8C2B4;border-radius:8px;padding:6px 10px;font-family:Inter,sans-serif;box-shadow:0 8px 20px -10px rgba(28,25,23,0.22);"><div style="font-family:Newsreader,Georgia,serif;font-size:13px;font-weight:500;line-height:1.25;">${escapeHtml(item.name)}</div><div style="font-size:11px;color:#57534E;margin-top:2px;">${escapeHtml(item.museum)} &middot; ${escapeHtml(item.city)}</div></div>`
+              }
+        }
         onPointClick={(point) => {
           onSelectArtifact((point as GlobeArtifactPoint).id)
         }}

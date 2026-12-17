@@ -32,6 +32,7 @@ interface MockGlobeProps {
   pointRadius?: (point: object) => number
   pointAltitude?: (point: object) => number
   pointResolution?: number
+  pointLabel?: ((point: object) => string) | undefined
   onPointClick?: (point: object) => void
   onGlobeReady?: () => void
   polygonsData?: unknown[]
@@ -273,9 +274,10 @@ describe('GlobeCanvas', () => {
     expect(capturedProps.current.polygonCapCurvatureResolution).toBe(5)
     expect(capturedProps.current.pointResolution).toBe(12)
     expect(capturedProps.current.arcCurveResolution).toBe(64)
+    expect(typeof capturedProps.current.pointLabel).toBe('function')
   })
 
-  it('applies mobile WebGL performance profile, larger pins, and snappier offset pointOfView on mobile viewports', () => {
+  it('applies mobile WebGL performance profile, refined pins, disabled hover tooltips, and snappier offset pointOfView on mobile viewports', () => {
     setViewportWidth(390)
     Object.defineProperty(window, 'devicePixelRatio', {
       configurable: true,
@@ -302,15 +304,10 @@ describe('GlobeCanvas', () => {
     const selectedPin = screen.getByTestId('globe-pin-bust-of-nefertiti')
     const unselectedPin = screen.getByTestId('globe-pin-rosetta-stone')
 
-    expect(Number(selectedPin.getAttribute('data-radius'))).toBeGreaterThanOrEqual(
-      1.3,
-    )
-    expect(
-      Number(unselectedPin.getAttribute('data-radius')),
-    ).toBeGreaterThanOrEqual(1.0)
-    expect(
-      Number(unselectedPin.getAttribute('data-altitude')),
-    ).toBeGreaterThan(0.025)
+    expect(Number(selectedPin.getAttribute('data-radius'))).toBe(1)
+    expect(Number(unselectedPin.getAttribute('data-radius'))).toBe(0.75)
+    expect(Number(selectedPin.getAttribute('data-altitude'))).toBe(0.045)
+    expect(Number(unselectedPin.getAttribute('data-altitude'))).toBe(0.025)
 
     expect(setPixelRatioMock).toHaveBeenCalledWith(1.25)
     expect(capturedProps.current.rendererConfig).toEqual({
@@ -321,6 +318,7 @@ describe('GlobeCanvas', () => {
     expect(capturedProps.current.polygonCapCurvatureResolution).toBe(10)
     expect(capturedProps.current.pointResolution).toBe(8)
     expect(capturedProps.current.arcCurveResolution).toBe(32)
+    expect(capturedProps.current.pointLabel).toBeUndefined()
 
     const lastCall = pointOfViewMock.mock.calls.at(-1)
     expect(lastCall?.[0].lat).toBeLessThan(expectedMidpoint.lat - 5)
