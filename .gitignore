@@ -36,3 +36,8 @@ dist-ssr
 .profile
 .gitconfig
 
+# Cloudflare Wrangler
+.wrangler
+.dev.vars*
+
+
