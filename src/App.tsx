@@ -68,7 +68,7 @@ export function App() {
   }, [clearSelection, nextArtifact, prevArtifact, selectedArtifact])
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-alabaster text-ink selection:bg-terracotta/15 selection:text-ink">
+    <div className="relative h-dvh w-screen overflow-hidden bg-alabaster text-ink selection:bg-terracotta/15 selection:text-ink">
       <main
         aria-label="Interactive 3D globe canvas"
         className="relative z-0 h-full w-full bg-alabaster"

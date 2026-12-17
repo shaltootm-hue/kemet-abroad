@@ -43,9 +43,11 @@ vi.mock('react-globe.gl', () => {
 })
 
 describe('App', () => {
-  it('renders the Kemet Abroad masthead title and subtitle', () => {
-    render(<App />)
+  it('renders the Kemet Abroad masthead title and subtitle inside a dynamic viewport container (h-dvh)', () => {
+    const { container } = render(<App />)
 
+    expect(container.firstElementChild).toHaveClass('h-dvh')
+    expect(container.firstElementChild).not.toHaveClass('h-screen')
     expect(
       screen.getByRole('heading', { name: /kemet abroad/i }),
     ).toBeInTheDocument()
