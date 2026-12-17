@@ -40,4 +40,8 @@ dist-ssr
 .wrangler
 .dev.vars*
 
+# Attached repo clone directory
+shaltootm-hue/
+
+
 
