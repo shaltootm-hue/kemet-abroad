@@ -23,14 +23,22 @@ interface MockOriginRing {
 
 interface MockGlobeProps {
   backgroundColor?: string
+  rendererConfig?: {
+    antialias?: boolean
+    powerPreference?: string
+  }
   pointsData?: MockGlobePoint[]
   pointColor?: (point: object) => string
   pointRadius?: (point: object) => number
   pointAltitude?: (point: object) => number
+  pointResolution?: number
   onPointClick?: (point: object) => void
   onGlobeReady?: () => void
   polygonsData?: unknown[]
+  polygonAltitude?: number
+  polygonCapCurvatureResolution?: number
   arcsData?: JourneyArc[]
+  arcCurveResolution?: number
   ringsData?: MockOriginRing[]
 }
 
@@ -237,7 +245,7 @@ describe('GlobeCanvas', () => {
     expect(pointOfViewMock).toHaveBeenCalledWith(expectedMidpoint, 1000)
   })
 
-  it('applies touch-none and overscroll-none on the globe wrapper and configures renderer pixel ratio and OrbitControls damping', () => {
+  it('applies desktop WebGL quality profile, touch-none/overscroll-none wrapper, and OrbitControls damping', () => {
     Object.defineProperty(window, 'devicePixelRatio', {
       configurable: true,
       writable: true,
@@ -257,10 +265,23 @@ describe('GlobeCanvas', () => {
     expect(setPixelRatioMock).toHaveBeenCalledWith(2)
     expect(mockControls.enableDamping).toBe(true)
     expect(mockControls.dampingFactor).toBe(0.08)
+    expect(capturedProps.current.rendererConfig).toEqual({
+      antialias: true,
+      powerPreference: 'high-performance',
+    })
+    expect(capturedProps.current.polygonAltitude).toBe(0.006)
+    expect(capturedProps.current.polygonCapCurvatureResolution).toBe(5)
+    expect(capturedProps.current.pointResolution).toBe(12)
+    expect(capturedProps.current.arcCurveResolution).toBe(64)
   })
 
-  it('increases pin radius and altitude and offsets pointOfView downward on mobile viewports', () => {
+  it('applies mobile WebGL performance profile, larger pins, and snappier offset pointOfView on mobile viewports', () => {
     setViewportWidth(390)
+    Object.defineProperty(window, 'devicePixelRatio', {
+      configurable: true,
+      writable: true,
+      value: 3,
+    })
 
     const nefertiti = artifacts[1]
     const expectedMidpoint = calculateMidpoint(
@@ -291,10 +312,20 @@ describe('GlobeCanvas', () => {
       Number(unselectedPin.getAttribute('data-altitude')),
     ).toBeGreaterThan(0.025)
 
+    expect(setPixelRatioMock).toHaveBeenCalledWith(1.25)
+    expect(capturedProps.current.rendererConfig).toEqual({
+      antialias: false,
+      powerPreference: 'high-performance',
+    })
+    expect(capturedProps.current.polygonAltitude).toBe(0)
+    expect(capturedProps.current.polygonCapCurvatureResolution).toBe(10)
+    expect(capturedProps.current.pointResolution).toBe(8)
+    expect(capturedProps.current.arcCurveResolution).toBe(32)
+
     const lastCall = pointOfViewMock.mock.calls.at(-1)
     expect(lastCall?.[0].lat).toBeLessThan(expectedMidpoint.lat - 5)
     expect(lastCall?.[0].lng).toBe(expectedMidpoint.lng)
-    expect(lastCall?.[1]).toBe(1000)
+    expect(lastCall?.[1]).toBe(750)
   })
 })
 

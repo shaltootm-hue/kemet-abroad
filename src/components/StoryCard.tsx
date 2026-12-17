@@ -77,7 +77,7 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
       type="button"
       onClick={onClose}
       aria-label="Close artifact details"
-      className="absolute top-2.5 right-2.5 z-20 inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-full border border-hairline bg-alabaster/92 text-ink shadow-xs backdrop-blur-xs transition-colors hover:bg-stone hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+      className="absolute top-2.5 right-2.5 z-20 inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-full border border-hairline bg-alabaster/95 text-ink shadow-xs transition-colors hover:bg-stone hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta md:backdrop-blur-xs"
     >
       <svg
         aria-hidden="true"
@@ -100,7 +100,7 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
       <aside
         aria-label={`${artifact.name} details`}
         data-testid="story-card-peek"
-        className="fixed inset-x-3 bottom-20 z-10 flex flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] backdrop-blur-sm"
+        className="fixed inset-x-3 bottom-20 z-10 flex flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/95 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] md:backdrop-blur-sm"
       >
         {closeButton}
 
@@ -162,7 +162,7 @@ export function StoryCard({ artifact, onClose }: StoryCardProps) {
   return (
     <aside
       aria-label={`${artifact.name} details`}
-      className="fixed inset-x-3 bottom-20 z-30 flex max-h-[75vh] flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] backdrop-blur-sm md:inset-x-auto md:top-22 md:right-8 md:bottom-auto md:z-10 md:w-[22rem] md:max-h-[calc(100vh-12rem)] lg:w-[24rem]"
+      className="fixed inset-x-3 bottom-20 z-30 flex max-h-[75vh] flex-col overflow-hidden rounded-2xl border border-hairline bg-alabaster/95 shadow-[0_14px_36px_-16px_rgba(28,25,23,0.22)] md:inset-x-auto md:top-22 md:right-8 md:bottom-auto md:z-10 md:w-[22rem] md:max-h-[calc(100vh-12rem)] md:bg-alabaster/98 md:backdrop-blur-sm lg:w-[24rem]"
     >
       {closeButton}
 

@@ -33,7 +33,7 @@ export function SearchBar({ artifacts, onSelect }: SearchBarProps) {
 
   return (
     <div className="pointer-events-none fixed inset-x-4 top-28 z-20 sm:inset-x-6 sm:top-32 md:inset-x-auto md:top-8 md:right-8 md:w-72 lg:w-80">
-      <div className="pointer-events-auto relative flex items-center rounded-full border border-hairline bg-alabaster/95 px-3.5 py-2 shadow-[0_8px_24px_-12px_rgba(28,25,23,0.16)] backdrop-blur-sm transition-colors focus-within:border-terracotta/70 focus-within:bg-white/95">
+      <div className="pointer-events-auto relative flex items-center rounded-full border border-hairline bg-alabaster/95 px-3.5 py-2 shadow-[0_8px_24px_-12px_rgba(28,25,23,0.16)] md:backdrop-blur-sm transition-colors focus-within:border-terracotta/70 focus-within:bg-white/95">
         <svg
           aria-hidden="true"
           viewBox="0 0 20 20"
@@ -92,7 +92,7 @@ export function SearchBar({ artifacts, onSelect }: SearchBarProps) {
       </div>
 
       {isOpen && (
-        <div className="pointer-events-auto mt-2 overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_34px_-14px_rgba(28,25,23,0.2)] backdrop-blur-sm">
+        <div className="pointer-events-auto mt-2 overflow-hidden rounded-2xl border border-hairline bg-alabaster/98 shadow-[0_14px_34px_-14px_rgba(28,25,23,0.2)] md:backdrop-blur-sm">
           {results.length > 0 ? (
             <ul
               id={listboxId}

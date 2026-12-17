@@ -115,6 +115,14 @@ export function GlobeCanvas({
     }
   }, [])
 
+  const rendererConfig = useMemo(
+    () => ({
+      antialias: !isMobileViewport,
+      powerPreference: 'high-performance' as const,
+    }),
+    [isMobileViewport],
+  )
+
   const configureGlobePerformanceAndControls = useCallback(() => {
     const globe = globeRef.current
     if (!globe) {
@@ -123,7 +131,10 @@ export function GlobeCanvas({
 
     const renderer = globe.renderer?.()
     if (renderer && typeof window !== 'undefined') {
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+      const maxPixelRatio = isMobileViewport ? 1.25 : 2
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, maxPixelRatio),
+      )
     }
 
     const controls = globe.controls?.()
@@ -132,7 +143,7 @@ export function GlobeCanvas({
       controls.dampingFactor = 0.08
       controls.rotateSpeed = isTouchOrMobile ? 0.65 : 0.85
     }
-  }, [isTouchOrMobile])
+  }, [isMobileViewport, isTouchOrMobile])
 
   useEffect(() => {
     configureGlobePerformanceAndControls()
@@ -167,7 +178,7 @@ export function GlobeCanvas({
         }
       : midpoint
 
-    globeRef.current?.pointOfView(targetView, 1000)
+    globeRef.current?.pointOfView(targetView, isMobileViewport ? 750 : 1000)
   }, [selectedArtifact, isMobileViewport])
 
   const pointsData = useMemo<GlobeArtifactPoint[]>(
@@ -211,6 +222,7 @@ export function GlobeCanvas({
       <Globe
         ref={globeRef}
         onGlobeReady={configureGlobePerformanceAndControls}
+        rendererConfig={rendererConfig}
         width={dimensions.width}
         height={dimensions.height}
         backgroundColor={COLORS.alabaster}
@@ -220,7 +232,8 @@ export function GlobeCanvas({
         polygonCapColor={() => COLORS.stone}
         polygonSideColor={() => COLORS.stoneSide}
         polygonStrokeColor={() => COLORS.hairline}
-        polygonAltitude={0.006}
+        polygonAltitude={isMobileViewport ? 0 : 0.006}
+        polygonCapCurvatureResolution={isMobileViewport ? 10 : 5}
         pointsData={pointsData}
         pointLat={(point) => (point as GlobeArtifactPoint).lat}
         pointLng={(point) => (point as GlobeArtifactPoint).lng}
@@ -245,7 +258,7 @@ export function GlobeCanvas({
           }
           return isSelected ? 0.045 : 0.025
         }}
-        pointResolution={16}
+        pointResolution={isMobileViewport ? 8 : 12}
         pointLabel={(point) => {
           const item = point as GlobeArtifactPoint
           return `<div style="background:#F7F5F0;color:#1C1917;border:1px solid #C8C2B4;border-radius:8px;padding:6px 10px;font-family:Inter,sans-serif;box-shadow:0 8px 20px -10px rgba(28,25,23,0.22);"><div style="font-family:Newsreader,Georgia,serif;font-size:13px;font-weight:500;line-height:1.25;">${escapeHtml(item.name)}</div><div style="font-size:11px;color:#57534E;margin-top:2px;">${escapeHtml(item.museum)} &middot; ${escapeHtml(item.city)}</div></div>`
@@ -264,6 +277,7 @@ export function GlobeCanvas({
         arcDashAnimateTime={1800}
         arcStroke={0.6}
         arcAltitudeAutoScale={0.35}
+        arcCurveResolution={isMobileViewport ? 32 : 64}
         arcLabel={(arc) => {
           const item = arc as JourneyArc
           return `<div style="background:#F7F5F0;color:#1C1917;border:1px solid #C8C2B4;border-radius:8px;padding:6px 10px;font-family:Inter,sans-serif;font-size:11px;box-shadow:0 8px 20px -10px rgba(28,25,23,0.22);">${escapeHtml(item.label)}</div>`

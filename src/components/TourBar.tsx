@@ -20,7 +20,7 @@ export function TourBar({
       aria-label="Guided artifact tour"
       className="pointer-events-none fixed bottom-4 left-1/2 z-10 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 md:bottom-6"
     >
-      <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-hairline bg-alabaster/95 px-1.5 py-1.5 shadow-[0_8px_24px_-12px_rgba(28,25,23,0.18)] backdrop-blur-sm">
+      <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-hairline bg-alabaster/95 px-1.5 py-1.5 shadow-[0_8px_24px_-12px_rgba(28,25,23,0.18)] md:backdrop-blur-sm">
         <button
           type="button"
           onClick={onPrev}
