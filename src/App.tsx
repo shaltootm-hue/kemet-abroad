@@ -1,3 +1,8 @@
+import rawArtifacts from './data/artifacts.json'
+import type { Artifact } from './types/artifact'
+
+const artifacts: Artifact[] = rawArtifacts
+
 export function App() {
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-alabaster text-ink selection:bg-terracotta/15 selection:text-ink">
@@ -8,6 +13,13 @@ export function App() {
           </h1>
           <p className="mt-1.5 font-sans text-xs font-medium tracking-[0.14em] text-ink-muted uppercase sm:text-[0.8125rem]">
             Egyptian Masterpieces Around the World
+          </p>
+          <p className="mt-3 inline-flex items-center gap-2 border border-hairline bg-stone/60 px-2.5 py-1 font-sans text-[0.6875rem] font-medium tracking-[0.08em] text-ink-muted uppercase">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-terracotta"
+            />
+            <span>{artifacts.length} Masterpieces Mapped</span>
           </p>
         </div>
       </header>

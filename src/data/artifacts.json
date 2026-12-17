@@ -1,0 +1,326 @@
+[
+  {
+    "id": "rosetta-stone",
+    "name": "The Rosetta Stone",
+    "era": "Ptolemaic Period, 196 BCE",
+    "shortStory": "Carved with a royal decree issued for Ptolemy V in three scripts—hieroglyphs, Demotic, and Ancient Greek—this granodiorite stele became the key to deciphering ancient Egyptian writing. Discovered by French soldiers building fortifications near Rashid in 1799, it enabled Jean-François Champollion to crack the hieroglyphic code in 1822.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/800px-Rosetta_Stone.JPG",
+    "origin": {
+      "site": "Rashid (Rosetta)",
+      "region": "Nile Delta, Egypt",
+      "lat": 31.4044,
+      "lng": 30.4164
+    },
+    "currentLocation": {
+      "museum": "The British Museum",
+      "city": "London",
+      "country": "United Kingdom",
+      "lat": 51.5194,
+      "lng": -0.127
+    },
+    "deepDive": {
+      "material": "Granodiorite",
+      "dimensions": "112.3 cm × 75.7 cm × 28.4 cm (760 kg)",
+      "yearLeftEgypt": "1801",
+      "departureContext": "Seized by British forces from the French army under the Capitulation of Alexandria (1801) following Napoleon's defeat in Egypt, then presented to the British Museum by King George III in 1802.",
+      "repatriationStatus": "Actively contested. Egyptian archaeologists and public petitions—renewed following the opening of the Grand Egyptian Museum—regularly call for its return; the British Museum cites the British Museum Act 1963 as a legal barrier to permanent deaccessioning."
+    }
+  },
+  {
+    "id": "bust-of-nefertiti",
+    "name": "Bust of Nefertiti",
+    "era": "New Kingdom, 18th Dynasty (Amarna Period, c. 1345 BCE)",
+    "shortStory": "Crafted in the workshop of the royal sculptor Thutmose, this painted limestone bust of Great Royal Wife Nefertiti is celebrated as one of the most iconic portraits of antiquity. Its symmetrical poise, vibrant surviving pigments, and distinctive flat-topped blue crown have made it a global symbol of ancient Egyptian artistry.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Nofretete_Neues_Museum.jpg/800px-Nofretete_Neues_Museum.jpg",
+    "origin": {
+      "site": "Tell el-Amarna",
+      "region": "Minya, Middle Egypt",
+      "lat": 27.6461,
+      "lng": 30.8989
+    },
+    "currentLocation": {
+      "museum": "Neues Museum",
+      "city": "Berlin",
+      "country": "Germany",
+      "lat": 52.5202,
+      "lng": 13.3976
+    },
+    "deepDive": {
+      "material": "Painted stucco-coated limestone with rock-crystal eye inlay",
+      "dimensions": "48 cm height (20 kg)",
+      "yearLeftEgypt": "1913",
+      "departureContext": "Excavated in December 1912 by Ludwig Borchardt's German Oriental Society team and exported under the colonial-era partage (division of finds) system; critics argue its true identity and quality were downplayed in the official division list as a 'painted plaster bust of a princess.'",
+      "repatriationStatus": "High-profile ongoing dispute. Egypt has requested its return since the 1920s, with calls intensifying after the opening of the Grand Egyptian Museum; Berlin authorities maintain the 1913 division was legal and cite the bust's fragility against transport."
+    }
+  },
+  {
+    "id": "dendera-zodiac",
+    "name": "The Dendera Zodiac",
+    "era": "Late Ptolemaic Period, c. 50 BCE",
+    "shortStory": "Originally carved into the ceiling of an Osiris chapel atop the Temple of Hathor at Dendera, this circular bas-relief is a rare ancient planisphere mapping the northern sky. It fuses traditional Egyptian decan constellations with Babylonian-Greek zodiac signs, offering a unique window into late Egyptian astronomy.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Zodiaque_de_Dend%C3%A9ra.jpg/800px-Zodiaque_de_Dend%C3%A9ra.jpg",
+    "origin": {
+      "site": "Temple of Hathor, Dendera",
+      "region": "Qena, Upper Egypt",
+      "lat": 26.1419,
+      "lng": 32.6703
+    },
+    "currentLocation": {
+      "museum": "Musée du Louvre",
+      "city": "Paris",
+      "country": "France",
+      "lat": 48.8606,
+      "lng": 2.3376
+    },
+    "deepDive": {
+      "material": "Sandstone bas-relief",
+      "dimensions": "255 cm × 253 cm",
+      "yearLeftEgypt": "1821",
+      "departureContext": "Extracted from the temple ceiling in 1821 by French antiquarian Sébastien Louis Saulnier and contractor Jean-Baptiste Lelorrain using saws and explosives, with permission from Ottoman-Egyptian ruler Muhammad Ali Pasha, then sold to King Louis XVIII.",
+      "repatriationStatus": "Contested. Included in major Egyptian public petitions for return alongside the Rosetta Stone and Nefertiti Bust; a plaster replica currently occupies its original ceiling spot at Dendera Temple."
+    }
+  },
+  {
+    "id": "seated-scribe",
+    "name": "The Seated Scribe",
+    "era": "Old Kingdom, 4th or 5th Dynasty (c. 2600–2350 BCE)",
+    "shortStory": "Discovered at Saqqara by Auguste Mariette in 1850, this painted limestone statue captures a high-ranking scribe mid-work, holding a half-unrolled papyrus scroll. His alert posture, lifelike inlaid eyes, and unidealized physique stand out from the more rigid royal statuary of the Old Kingdom.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/The_seated_scribe-E_3023-IMG_4267-gradient.jpg/800px-The_seated_scribe-E_3023-IMG_4267-gradient.jpg",
+    "origin": {
+      "site": "Saqqara Necropolis",
+      "region": "Giza, Lower Egypt",
+      "lat": 29.8713,
+      "lng": 31.2164
+    },
+    "currentLocation": {
+      "museum": "Musée du Louvre",
+      "city": "Paris",
+      "country": "France",
+      "lat": 48.8606,
+      "lng": 2.3376
+    },
+    "deepDive": {
+      "material": "Painted limestone, rock crystal, magnesite, and copper-arsenic alloy",
+      "dimensions": "53.7 cm × 44 cm × 35 cm",
+      "yearLeftEgypt": "1854",
+      "departureContext": "Excavated by French Egyptologist Auguste Mariette during his search for the Serapeum of Saqqara and shipped to France as part of the division of finds prior to Egypt's formal 1858 antiquities service reforms.",
+      "repatriationStatus": "Not currently under an active formal government claim, though frequently cited in broader discussions of 19th-century European museum acquisitions."
+    }
+  },
+  {
+    "id": "luxor-obelisk",
+    "name": "The Luxor Obelisk",
+    "era": "New Kingdom, 19th Dynasty (Reign of Ramesses II, c. 1250 BCE)",
+    "shortStory": "Once standing as the western twin at the entrance of Luxor Temple, this towering pink granite obelisk is inscribed with hieroglyphs praising the military triumphs and piety of Ramesses II. Today it anchors the center of Paris's Place de la Concorde, topped with a gleaming 20th-century gilded pyramidion.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Obelisque_Concorde_Paris.jpg/800px-Obelisque_Concorde_Paris.jpg",
+    "origin": {
+      "site": "Luxor Temple",
+      "region": "Luxor, Upper Egypt",
+      "lat": 25.6995,
+      "lng": 32.6391
+    },
+    "currentLocation": {
+      "museum": "Place de la Concorde",
+      "city": "Paris",
+      "country": "France",
+      "lat": 48.8656,
+      "lng": 2.3212
+    },
+    "deepDive": {
+      "material": "Aswan red/pink granite",
+      "dimensions": "23 m height (approx. 250 metric tons)",
+      "yearLeftEgypt": "1833",
+      "departureContext": "Gifted to France in 1830 by Muhammad Ali Pasha in exchange for a French mechanical clock (installed at the Citadel of Cairo, though it reportedly arrived damaged). Engineered down the Nile and across the sea on the custom barge 'Louxor' and erected in Paris in 1836.",
+      "repatriationStatus": "Uncontested diplomatic gift. In 1981, French President François Mitterrand formally returned ownership of the second Luxor obelisk (which had never been moved) back to Egypt."
+    }
+  },
+  {
+    "id": "bust-of-ankhhaf",
+    "name": "Bust of Prince Ankhhaf",
+    "era": "Old Kingdom, 4th Dynasty (c. 2520 BCE)",
+    "shortStory": "Portraying the vizier and royal prince who oversaw the construction of the Great Pyramid of Khufu, this bust is a rare masterpiece of Old Kingdom realism. Instead of an idealized youthful face, the sculptor rendered sagging eyelids, subtle wrinkles, and quiet authority.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Ankhhaf_MFA.jpg/800px-Ankhhaf_MFA.jpg",
+    "origin": {
+      "site": "Giza Plateau (Tomb G 7510)",
+      "region": "Giza, Lower Egypt",
+      "lat": 29.9792,
+      "lng": 31.1342
+    },
+    "currentLocation": {
+      "museum": "Museum of Fine Arts",
+      "city": "Boston",
+      "country": "United States",
+      "lat": 42.3394,
+      "lng": -71.094
+    },
+    "deepDive": {
+      "material": "Limestone coated with painted red-ochre plaster",
+      "dimensions": "50.6 cm × 35.5 cm × 28 cm",
+      "yearLeftEgypt": "1927",
+      "departureContext": "Excavated in 1925 by the Harvard University–Museum of Fine Arts Expedition led by George Reisner and awarded to the MFA in 1927 by the Egyptian Antiquities Service in gratitude for the expedition's work on the tomb of Queen Hetepheres I.",
+      "repatriationStatus": "Periodically requested by Egyptian archaeologists for return or temporary loan to the Grand Egyptian Museum, though Boston's MFA maintains clear legal title under the 1927 gift/division agreement."
+    }
+  },
+  {
+    "id": "temple-of-dendur",
+    "name": "The Temple of Dendur",
+    "era": "Roman Period (Reign of Augustus, c. 15 BCE)",
+    "shortStory": "Built in Nubia along the Nile to honor the goddess Isis and two deified local brothers, this sandstone temple stood for two millennia before the Aswan High Dam threatened to submerge it. Dismantled into 640 blocks, it was reassembled inside a sunlit glass wing at New York's Metropolitan Museum of Art.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Temple_of_Dendur_MET_DP251139.jpg/800px-Temple_of_Dendur_MET_DP251139.jpg",
+    "origin": {
+      "site": "Dendur (Lower Nubia)",
+      "region": "Aswan, Upper Egypt",
+      "lat": 23.3822,
+      "lng": 32.9125
+    },
+    "currentLocation": {
+      "museum": "The Metropolitan Museum of Art",
+      "city": "New York",
+      "country": "United States",
+      "lat": 40.7794,
+      "lng": -73.9632
+    },
+    "deepDive": {
+      "material": "Aeolian sandstone",
+      "dimensions": "25 m length × 8 m height (approx. 800 metric tons)",
+      "yearLeftEgypt": "1965",
+      "departureContext": "Officially gifted by the Egyptian government to the United States in 1965 in recognition of American financial and technical assistance during the UNESCO International Campaign to Save the Monuments of Nubia.",
+      "repatriationStatus": "Uncontested official state gift. Permanent display at the Met's Sackler Wing since 1978."
+    }
+  },
+  {
+    "id": "temple-of-debod",
+    "name": "The Temple of Debod",
+    "era": "Ptolemaic / Meroitic Period (2nd Century BCE)",
+    "shortStory": "Originally dedicated to the gods Amun and Isis south of Aswan, the Temple of Debod was rescued from the rising waters of Lake Nasser in the 1960s. Reconstructed stone by stone in a Madrid hilltop park, it remains one of the few complete ancient Egyptian temples standing outdoors in Europe.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Templo_de_Debod%2C_Madrid%2C_Espa%C3%B1a%2C_2014_01.jpg/800px-Templo_de_Debod%2C_Madrid%2C_Espa%C3%B1a%2C_2014_01.jpg",
+    "origin": {
+      "site": "Debod (Lower Nubia)",
+      "region": "Aswan, Upper Egypt",
+      "lat": 23.8969,
+      "lng": 32.8711
+    },
+    "currentLocation": {
+      "museum": "Parque del Oeste",
+      "city": "Madrid",
+      "country": "Spain",
+      "lat": 40.424,
+      "lng": -3.7177
+    },
+    "deepDive": {
+      "material": "Nubian sandstone",
+      "dimensions": "Approx. 15 m × 12 m (1,359 numbered blocks)",
+      "yearLeftEgypt": "1970",
+      "departureContext": "Gifted by Egypt to Spain in 1968 in gratitude for Spanish archaeological and engineering support during the UNESCO Nubian salvage campaign (particularly at Abu Simbel). Opened in Madrid in 1972.",
+      "repatriationStatus": "Uncontested official state gift, though conservationists in Spain and Egypt have periodically debated whether the temple should be enclosed to protect its sandstone from Madrid's winter climate."
+    }
+  },
+  {
+    "id": "statue-of-hemiunu",
+    "name": "Statue of Hemiunu",
+    "era": "Old Kingdom, 4th Dynasty (c. 2570 BCE)",
+    "shortStory": "Widely believed to be the chief architect of the Great Pyramid of Giza, Vizier Hemiunu is depicted seated in life-size limestone with striking naturalism. His heavy, prosperous build was not a flaw—it was a deliberate Old Kingdom visual marker of wealth, high office, and abundance.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Hemiunu.jpg/800px-Hemiunu.jpg",
+    "origin": {
+      "site": "Giza Plateau (Mastaba G 4000)",
+      "region": "Giza, Lower Egypt",
+      "lat": 29.9792,
+      "lng": 31.1292
+    },
+    "currentLocation": {
+      "museum": "Roemer- und Pelizaeus-Museum",
+      "city": "Hildesheim",
+      "country": "Germany",
+      "lat": 52.1489,
+      "lng": 9.9447
+    },
+    "deepDive": {
+      "material": "Limestone (originally painted, with inlaid eyes now missing)",
+      "dimensions": "155.5 cm height",
+      "yearLeftEgypt": "1912",
+      "departureContext": "Discovered in March 1912 by German archaeologist Hermann Junker in the serdab of Mastaba G 4000 and exported to Germany under the partage division system, funded by patron Wilhelm Pelizaeus.",
+      "repatriationStatus": "Included on Egyptian wish lists for repatriation or long-term loan to the Grand Egyptian Museum; Hildesheim maintains legal ownership under the 1912 excavation division."
+    }
+  },
+  {
+    "id": "younger-memnon",
+    "name": "The Younger Memnon (Ramesses II)",
+    "era": "New Kingdom, 19th Dynasty (c. 1250 BCE)",
+    "shortStory": "This colossal 7.25-ton upper torso of Pharaoh Ramesses II once guarded the Ramesseum in ancient Thebes. Its dramatic 1816 removal and arrival in London sparked a wave of European 'Egyptomania' and inspired Percy Bysshe Shelley's famous sonnet 'Ozymandias.'",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/British_Museum_Egypt_033.jpg/800px-British_Museum_Egypt_033.jpg",
+    "origin": {
+      "site": "The Ramesseum, West Bank",
+      "region": "Luxor, Upper Egypt",
+      "lat": 25.7278,
+      "lng": 32.6105
+    },
+    "currentLocation": {
+      "museum": "The British Museum",
+      "city": "London",
+      "country": "United Kingdom",
+      "lat": 51.5194,
+      "lng": -0.127
+    },
+    "deepDive": {
+      "material": "Two-tone Aswan granite",
+      "dimensions": "267 cm × 203 cm × 152 cm (7,250 kg)",
+      "yearLeftEgypt": "1816",
+      "departureContext": "Removed from the Ramesseum in 1816 by Italian explorer Giovanni Battista Belzoni under a firman (permit) obtained by British Consul General Henry Salt from Muhammad Ali Pasha, then donated to the British Museum.",
+      "repatriationStatus": "Not currently under a formal state restitution claim, though frequently discussed in the context of 19th-century colonial-era collecting."
+    }
+  },
+  {
+    "id": "sarcophagus-of-seti-i",
+    "name": "Sarcophagus of Seti I",
+    "era": "New Kingdom, 19th Dynasty (c. 1279 BCE)",
+    "shortStory": "Carved from a single monolithic block of translucent Egyptian calcite alabaster, this royal sarcophagus is covered inside and out with intricate blue-inlaid spells from the Book of Gates. When lit from within, its walls glow—an extraordinary testament to New Kingdom funerary craftsmanship.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Sarcophagus_of_Seti_I_at_Sir_John_Soane%27s_Museum.jpg/800px-Sarcophagus_of_Seti_I_at_Sir_John_Soane%27s_Museum.jpg",
+    "origin": {
+      "site": "Valley of the Kings (Tomb KV17)",
+      "region": "Luxor, Upper Egypt",
+      "lat": 25.7402,
+      "lng": 32.6014
+    },
+    "currentLocation": {
+      "museum": "Sir John Soane's Museum",
+      "city": "London",
+      "country": "United Kingdom",
+      "lat": 51.517,
+      "lng": -0.1174
+    },
+    "deepDive": {
+      "material": "Translucent Egyptian alabaster (calcite) with Egyptian blue pigment inlays",
+      "dimensions": "285 cm × 112 cm × 76 cm",
+      "yearLeftEgypt": "1821",
+      "departureContext": "Discovered in 1817 by Giovanni Battista Belzoni in Tomb KV17 and shipped to London. After the British Museum declined Henry Salt's £2,000 asking price, architect Sir John Soane purchased it in 1824 and threw a three-day candlelit party to celebrate.",
+      "repatriationStatus": "Periodically named in Egyptian repatriation campaigns; Sir John Soane's Museum is bound by an 1833 Act of Parliament requiring his house and collection to be kept intact."
+    }
+  },
+  {
+    "id": "tomb-of-kha-and-merit",
+    "name": "Tomb Assemblage of Kha & Merit",
+    "era": "New Kingdom, 18th Dynasty (c. 1400–1350 BCE)",
+    "shortStory": "Found completely sealed and untouched in 1906, the tomb of royal architect Kha and his wife Merit yielded over 500 everyday objects—from linen garments and cosmetics to furniture and an intact Book of the Dead. It remains the most complete non-royal burial ever discovered from ancient Egypt.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Museo_Egizio_Torino_-_Tomba_di_Kha_e_Merit.jpg/800px-Museo_Egizio_Torino_-_Tomba_di_Kha_e_Merit.jpg",
+    "origin": {
+      "site": "Deir el-Medina (Tomb TT8)",
+      "region": "Luxor, Upper Egypt",
+      "lat": 25.7283,
+      "lng": 32.6014
+    },
+    "currentLocation": {
+      "museum": "Museo Egizio",
+      "city": "Turin",
+      "country": "Italy",
+      "lat": 45.0684,
+      "lng": 7.6843
+    },
+    "deepDive": {
+      "material": "Gilded wood, painted limestone, linen, bronze, alabaster, and papyrus",
+      "dimensions": "Over 500 individual funerary objects (gilded outer coffin: 215 cm length)",
+      "yearLeftEgypt": "1906",
+      "departureContext": "Excavated in 1906 by Italian Egyptologist Ernesto Schiaparelli. Gaston Maspero, then head of the Egyptian Antiquities Service, granted the entire intact assemblage to Turin's Museo Egizio rather than splitting it up.",
+      "repatriationStatus": "Uncontested legally, as it was transferred in full with Antiquities Service approval; Museo Egizio collaborates closely with Egyptian institutions on digital and conservation research."
+    }
+  }
+]

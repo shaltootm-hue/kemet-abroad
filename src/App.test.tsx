@@ -13,4 +13,10 @@ describe('App', () => {
       screen.getByText(/egyptian masterpieces around the world/i),
     ).toBeInTheDocument()
   })
+
+  it('renders an editorial badge showing the number of mapped masterpieces', () => {
+    render(<App />)
+
+    expect(screen.getByText(/12 masterpieces mapped/i)).toBeInTheDocument()
+  })
 })
